@@ -68,6 +68,48 @@
 
   function ready() { return new Promise(function (go) { if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go); }); }
 
+  // Tap a screenshot to see it larger. ‹ › (or swipe, or the arrow keys) step through the others in the same strip or topic.
+  function lightbox() {
+    var css = document.createElement('style');
+    css.textContent =
+      '.t12 img[data-shot]{cursor:zoom-in}' +
+      '.t12-lb{position:fixed;inset:0;z-index:100000;background:rgba(12,10,8,.97);display:flex;align-items:center;justify-content:center;' +
+      'padding:max(52px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom))}' +
+      '.t12-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}' +
+      '.t12-lb button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(232,226,211,.16);color:#fff8ea;' +
+      'font:700 26px/48px system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+      '.t12-lb button:focus-visible{outline:2px solid #e0ab4a;outline-offset:2px}' +
+      '.t12-lb .x{top:max(10px,env(safe-area-inset-top));right:12px}' +
+      '.t12-lb .pv{left:10px;top:50%;margin-top:-24px}.t12-lb .nx{right:10px;top:50%;margin-top:-24px}' +
+      '.t12-lb .ct{position:absolute;top:max(22px,calc(env(safe-area-inset-top) + 12px));left:16px;color:rgba(232,226,211,.8);font:600 13px ui-monospace,Menlo,monospace}';
+    document.head.appendChild(css);
+    var box, list, at, back, x0;
+    function show() {
+      var im = list[at]; box.querySelector('img').src = im.currentSrc || im.src; box.querySelector('img').alt = im.alt;
+      box.querySelector('.ct').textContent = list.length > 1 ? (at + 1) + ' / ' + list.length : '';
+    }
+    function step(d) { if (list.length > 1) { at = (at + d + list.length) % list.length; show(); } }
+    function close() { if (!box) return; box.remove(); box = null; document.documentElement.style.overflow = ''; document.removeEventListener('keydown', key); if (back) back.focus(); }
+    function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.t12 img[data-shot]'); if (!im || !im.src) return;
+      e.preventDefault(); back = im;
+      var g = im.closest('.shots, .topic, section, article') || document;
+      list = Array.prototype.filter.call(g.querySelectorAll('img[data-shot]'), function (i) { return i.src; }); at = list.indexOf(im);
+      box = document.createElement('div'); box.className = 't12-lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Enlarged picture');
+      box.innerHTML = '<span class="ct"></span><img alt="">' + (list.length > 1 ? '<button class="pv" type="button" aria-label="Previous picture">‹</button><button class="nx" type="button" aria-label="Next picture">›</button>' : '') +
+        '<button class="x" type="button" aria-label="Close">×</button>';
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (b) { ev.stopPropagation(); if (b.className === 'x') close(); else step(b.className === 'nx' ? 1 : -1); return; }
+        if (ev.target.tagName !== 'IMG') close();
+      });
+      box.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function (ev) { var dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+      document.body.appendChild(box); document.documentElement.style.overflow = 'hidden'; document.addEventListener('keydown', key);
+      show(); box.querySelector('.x').focus();
+    });
+  }
+
   var page = ROUTES[path];
   Promise.all([base(), ready()]).then(function (r) {
     var B = r[0]; window.T12_BASE = B;
@@ -88,5 +130,5 @@
       if (h[2]) chain = chain.then(function () { return mount(holder(), h[2]); });
       return chain;
     });
-  }).then(function () { document.documentElement.classList.add('t12-ready'); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } });
+  }).then(function () { lightbox(); document.documentElement.classList.add('t12-ready'); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } });
 })();
