@@ -1,0 +1,113 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<script>
+/* IMAGES: each one is images/<name> in this repo. To use a different address for one, paste it between its quotes. */
+window.T12_IMAGES = {
+    't12-icon-z12.png': '',
+    't12-icon-z1k.png': '',
+    't12-icon-z440.png': '',
+    't12-icon-zpitch.png': '',
+    't12-icon-zrunner.png': '',
+    't12-z12-01.jpg': '',
+    't12-z12-02.jpg': '',
+    't12-z12-03.jpg': '',
+    't12-z12-04.jpg': '',
+    't12-z12-05.jpg': '',
+    't12-z12-06.jpg': '',
+    't12-z12-07.jpg': '',
+    't12-z12-08.jpg': '',
+    't12-z12-09.jpg': '',
+    't12-z12-10.jpg': '',
+    't12-z12-11.jpg': '',
+    't12-z1k-01.jpg': '',
+    't12-z1k-02.jpg': '',
+    't12-z1k-03.jpg': '',
+    't12-z1k-04.jpg': '',
+    't12-z1k-05.jpg': '',
+    't12-z1k-06.jpg': '',
+    't12-z1k-07.jpg': '',
+    't12-z1k-08.jpg': '',
+    't12-z1k-09.jpg': '',
+    't12-z1k-10.jpg': '',
+    't12-z440-01.jpg': '',
+    't12-z440-02.jpg': '',
+    't12-z440-03.jpg': '',
+    't12-z440-04.jpg': '',
+    't12-z440-05.jpg': '',
+    't12-z440-06.jpg': '',
+    't12-z440-07.jpg': '',
+    't12-zpitch-01.jpg': '',
+    't12-zpitch-02.jpg': '',
+    't12-zpitch-03.jpg': '',
+    't12-zpitch-04.jpg': '',
+    't12-zpitch-05.jpg': '',
+    't12-zpitch-06.jpg': '',
+    't12-zrunner-01.jpg': '',
+    't12-zrunner-02.jpg': '',
+    't12-zrunner-03.jpg': '',
+    't12-zrunner-04.jpg': '',
+    't12-zrunner-05.jpg': '',
+    't12-zrunner-06.jpg': ''
+};
+window.T12_IMAGES_READY = new Promise(function(resolve){
+  /* Every image without a pasted address comes from this repo's images/ folder. */
+  var M = window.T12_IMAGES, base = (window.T12_BASE || '') + 'images/';
+  Object.keys(M).forEach(function(k){ if(!M[k]) M[k] = base + k; });
+  resolve(M);
+});
+</script>
+<style>
+/* Layout: one light bar, brand left, links right; under 640px the links fold into a menu button. Same paper, ink and amber as the pages. */
+.t12h{--paper:#f3f4f7;--rule:#d6dae3;--ink:#1b2130;--amber:#9a6a12;--ebony:#231c17;--pearl:#e8e2d3;
+  position:sticky;top:0;z-index:9999;background:rgba(243,244,247,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);color:var(--ink);font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px)}
+.t12h *{box-sizing:border-box}
+.t12h .row{max-width:1040px;margin:0 auto;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12h .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink)}
+.t12h .dots{display:grid;grid-template-columns:repeat(6,7px);gap:2px}
+.t12h .dots i{display:block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ebony);background:var(--pearl)}
+.t12h .dots i.b{background:var(--ebony)}
+.t12h .name{font:800 18px/1 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.t12h ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px}
+.t12h .links a{display:block;min-height:44px;padding:12px;text-decoration:none;font-weight:700;font-size:16px;line-height:20px;color:var(--ink)}
+.t12h .links a:hover{color:var(--amber)}
+.t12h a[aria-current="page"]{color:var(--amber);box-shadow:inset 0 -2px 0 var(--amber)}
+.t12h a:focus-visible,.t12h button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.t12h .menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1.5px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.t12h .drop{display:none;border-top:1px solid var(--rule);padding:6px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.t12h .drop a{display:block;min-height:44px;padding:12px;text-decoration:none;font-weight:700;font-size:18px;color:var(--ink)}
+.t12h .drop a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--amber)}
+@media (max-width:640px){
+  .t12h .links{display:none}
+  .t12h .menu-btn{display:inline-flex}
+  .t12h.open .drop{display:block}
+  .t12h .name{font-size:17px}
+}
+/* HIDE-NATIVE: hide Squarespace's own header and mobile menu */
+#header,.header,.Header,.header-announcement-bar-wrapper,.header-menu{display:none!important}
+</style>
+<script>
+(function(){
+  var LINKS=[['Apps','/'],['Manual','/manual'],['Support','/support']];
+  function build(){
+    if(document.querySelector('.t12h')) return;
+    var path=location.pathname.replace(/\/+$/,'')||'/';
+    function cur(href){ return href==='/' ? path==='/' : (path===href || path.indexOf(href+'/')===0 || path.indexOf(href+'-')===0); }
+    var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var items=LINKS.map(function(l){return '<li><a href="'+esc(l[1])+'"'+(cur(l[1])?' aria-current="page"':'')+'>'+esc(l[0])+'</a></li>';}).join('');
+    var dots='';for(var i=0;i<12;i++) dots+='<i class="'+([1,3,6,8,10].indexOf(i)>-1?'b':'')+'"></i>';
+    var h=document.createElement('header');
+    h.className='t12h';
+    h.innerHTML='<div class="row"><a class="brand" href="/" aria-label="There\'s Only 12 Notes, home"><span class="dots" aria-hidden="true">'+dots+'</span><span class="name">There\'s Only 12 Notes</span></a>'+
+      '<nav aria-label="Main"><ul class="links">'+items+'</ul></nav>'+
+      '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="t12h-drop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>'+
+      '<nav class="drop" id="t12h-drop" aria-label="Main"><ul style="flex-direction:column;align-items:stretch">'+items+'</ul></nav>';
+    document.body.insertBefore(h,document.body.firstChild);
+    var btn=h.querySelector('.menu-btn');
+    btn.addEventListener('click',function(){var o=h.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>

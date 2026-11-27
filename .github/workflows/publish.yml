@@ -1,0 +1,22 @@
+name: Publish
+# Pages load from the newest commit on main, so a push is live within about a minute.
+# This job also clears jsDelivr's copy of the @main files (t12.js and the fallback copies).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clear jsDelivr's @main cache
+        run: |
+          git ls-files t12.js parts pages | while read -r f; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$f")
+            echo "$code $f"
+          done
+      - name: Check t12.js is served
+        run: curl -sfI "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/t12.js" | head -1

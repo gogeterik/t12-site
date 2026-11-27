@@ -1,0 +1,240 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: same light, single-look site as before (paper, ebony band, amber), now a five-app studio page.
+   Everything is scoped under .t12 so it can be pasted into Squarespace Code Blocks. */
+.t12{
+  --paper:#f3f4f7; --card:#ffffff; --rule:#d6dae3; --ink:#1b2130; --muted:#5a6377;
+  --amber:#9a6a12; --amber-soft:#f1e3c4; --ebony:#231c17; --pearl:#e8e2d3; --gold:#e0ab4a;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.55; text-align:left;
+}
+.t12 *{box-sizing:border-box}
+.t12 a{color:inherit}
+.t12 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.t12 .in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .eyebrow{font:700 .75rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+.t12 h1,.t12 h2,.t12 h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance}
+.t12 .btn{display:inline-block;font:700 1rem var(--f-body);text-decoration:none;border-radius:10px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.t12 .btn.ghost{background:transparent;color:var(--ink)}
+.t12 .btn.amber{background:var(--amber);border-color:var(--amber);color:#fffaf0}
+
+/* hero */
+.t12 .hero{padding-block:52px 24px;display:grid;gap:20px}
+.t12 .hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.6rem);line-height:.95;letter-spacing:-.035em;margin:0}
+.t12 .lede{max-width:40ch;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);margin:0}
+.t12 .twelve{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:760px}
+.t12 .twelve span{aspect-ratio:1;max-width:100%;display:grid;place-items:center;border-radius:50%;font:700 clamp(.58rem,1.9vw,.95rem) var(--f-mono);background:var(--pearl);color:var(--ebony);border:2px solid var(--ebony)}
+.t12 .twelve span.blk{background:var(--ebony);color:var(--pearl)}
+@media (prefers-reduced-motion:no-preference){.t12 .twelve span{animation:t12pop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*45ms)}}
+@keyframes t12pop{from{transform:scale(.6)}}
+.t12 .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+.t12 section.block{padding-block:52px}
+.t12 .sec-head{display:grid;gap:6px;margin-bottom:24px}
+.t12 .sec-head h2{font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.025em;line-height:1.05;margin:0}
+.t12 .sec-head p{margin:0;color:var(--muted);max-width:60ch}
+
+/* app list: one row per app, the app icon on the left */
+.t12 .apps{display:grid;gap:16px}
+.t12 .app{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;scroll-margin-top:80px}
+/* The icon frame: rounds and sizes whatever image is placed in it. With no image, it shows the lettered tile. */
+.t12 .t12-appicon{position:relative;display:grid;place-items:center;width:132px;height:132px;min-height:0;max-height:none;aspect-ratio:auto;padding:0;margin:0;max-width:100%;border-radius:22.5%;overflow:hidden;background:var(--ebony);box-shadow:0 0 0 1px rgba(27,33,48,.08),0 10px 24px -14px rgba(27,33,48,.55)}
+.t12 .t12-appicon::before{content:attr(data-mono);font:800 2.1rem var(--f-display);letter-spacing:-.03em;color:var(--gold)}
+.t12 .t12-appicon img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;display:block;margin:0;border-radius:0}
+.t12 .body{display:grid;gap:10px;align-content:start;min-width:0}
+.t12 .app-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.t12 .app h3{margin:0;font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1.1}
+.t12 .status{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.t12 .status.soon{background:var(--amber-soft);color:#6b4a0c}
+.t12 .status.live{background:#dcefe0;color:#1f5a2e}
+.t12 .status.dev{background:#e6e9ef;color:var(--muted)}
+.t12 .app .pitch{margin:0;font-size:1.08rem}
+.t12 .app ul{margin:0;padding-left:1.15em;color:var(--muted);display:grid;gap:3px;font-size:.97rem}
+.t12 .meta{display:flex;flex-wrap:wrap;gap:8px}
+.t12 .meta span{font:600 .78rem var(--f-mono);border:1.5px solid var(--rule);border-radius:999px;padding:4px 11px;color:var(--muted)}
+.t12 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:.92rem}
+.t12 .links a{color:var(--amber);text-underline-offset:3px}
+@media (max-width:620px){.t12 .app{grid-template-columns:1fr}.t12 .t12-appicon{width:88px;height:88px}.t12 .t12-appicon::before{font-size:1.4rem}}
+
+/* ebony band */
+.t12 .band{background:var(--ebony);color:var(--pearl);position:relative;overflow:hidden}
+.t12 .band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(207,200,184,.16) 27px 29px);pointer-events:none}
+.t12 .band .in{position:relative}
+.t12 .band h2{color:#fff8ea}
+.t12 .band .sec-head p{color:rgba(232,226,211,.8)}
+.t12 .band .eyebrow{color:var(--gold)}
+.t12 .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t12 .promises div{border:1.5px solid rgba(232,226,211,.35);border-radius:12px;padding:14px 16px}
+.t12 .promises b{display:block;font:800 1.15rem var(--f-display);color:#fff8ea}
+.t12 .promises span{font-size:.92rem;color:rgba(232,226,211,.8)}
+
+/* email + contact */
+.t12 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.t12 .panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.t12 .panel h3{font-size:1.45rem;margin:0;letter-spacing:-.015em}
+.t12 .panel p{margin:0;color:var(--muted)}
+.t12 .signup{display:flex;flex-wrap:wrap;gap:10px}
+.t12 .signup input{flex:1 1 220px;min-width:0;font:1rem var(--f-body);padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+.t12 .addr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.t12 .addr code{font:700 .98rem var(--f-mono);background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;user-select:all;overflow-wrap:anywhere}
+.t12 .note{font:600 .8rem var(--f-mono);color:var(--muted);border:1px dashed var(--rule);border-radius:8px;padding:8px 10px}
+
+/* document pages (privacy, support) */
+.t12 .doc{max-width:760px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .doc h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:6px 0 10px}
+.t12 .doc h2{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--rule);scroll-margin-top:80px}
+.t12 .doc h3{font-weight:700;font-size:1.12rem;margin:24px 0 6px}
+.t12 .doc p,.t12 .doc ul{margin:0 0 14px}
+.t12 .doc ul{padding-left:1.2em}.t12 .doc li{margin:4px 0}
+.t12 .doc a{color:var(--amber);text-underline-offset:3px;overflow-wrap:anywhere}
+.t12 .doc .sub{color:var(--muted)}
+.t12 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.t12 .jump a{font:700 .85rem var(--f-mono);text-decoration:none;border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 13px;color:var(--ink)}
+.t12 .jump a:hover{border-color:var(--amber)}
+.t12 .tbl{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.t12 table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+.t12 th,.t12 td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.t12 tr:last-child td{border-bottom:0}
+.t12 th{font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.t12 td:first-child{font-weight:700;white-space:nowrap}
+.t12 .faq p strong:first-child{display:block;margin-top:16px}
+
+/* screenshots, App Store badge, version tag (2026-11-17) */
+.t12 .new2{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#dcefe0;color:#1f5a2e;white-space:nowrap}
+.t12 .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.t12 .shots img{flex:none;display:block;height:150px;width:auto;border-radius:10px;border:1px solid var(--rule);scroll-snap-align:start;background:var(--paper)}
+.t12 .shots.tall img{height:300px}
+.t12 .shots:empty{display:none}
+.t12 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-weight:700;font-size:.92rem}
+.t12 .acts a.tl{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);text-underline-offset:3px}
+.t12 .badge{display:inline-block;line-height:0;border-radius:9px}
+.t12 .badge img{height:44px;width:auto;display:block}
+.t12 .badge .alt{display:none}
+.t12 .badge.noimg{line-height:1.05;background:#000;color:#fff;text-decoration:none;padding:6px 14px;border-radius:9px}
+.t12 .badge.noimg .alt{display:flex;flex-direction:column}.t12 .badge.noimg .alt small{font-size:.62rem}.t12 .badge.noimg .alt b{font-size:1.15rem}
+.t12 .callout{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;margin:6px 0 18px}
+.t12 .callout p{margin:0}
+@media (max-width:620px){.t12 .shots img{height:120px}.t12 .shots.tall img{height:240px}}
+</style>
+<div class="t12">
+<div class="in hero">
+  <p class="eyebrow">Music apps for iPhone and iPad · by Erik Fong</p>
+  <h1>There's only 12 notes.</h1>
+  <div class="twelve" aria-label="The twelve notes"><span style="--i:0">C</span><span class="blk" style="--i:1">C♯</span><span style="--i:2">D</span><span class="blk" style="--i:3">E♭</span><span style="--i:4">E</span><span style="--i:5">F</span><span class="blk" style="--i:6">F♯</span><span style="--i:7">G</span><span class="blk" style="--i:8">A♭</span><span style="--i:9">A</span><span class="blk" style="--i:10">B♭</span><span style="--i:11">B</span></div>
+  <p class="lede">Five small apps for players who'd rather know than guess: a drum machine, a fretboard trainer, an arpeggio and tapping lab and an ear trainer, all on the App Store, with a strobe tuner on the way.</p>
+  <div class="actions"><a class="btn" href="#apps">See the apps</a><a class="btn ghost" href="/support">Get help</a></div>
+</div>
+
+<section class="block" id="apps" style="padding-top:20px">
+  <div class="in">
+    <div class="sec-head"><p class="eyebrow">The apps</p><h2>Five ways in</h2><p>Each one does a single job and works without a signal, so it's ready in a rehearsal room, on a plane or on the couch.</p></div>
+    <div class="apps">
+<article class="app" id="z1k" aria-labelledby="z1k-h">
+  <div class="t12-appicon" data-mono="1K"><img data-icon="t12-icon-z1k.png" width="132" height="132" alt="Z/1K Rhythm Machine app icon"></div>
+  <div class="body">
+    <div class="app-top"><h3 id="z1k-h">Z/1K Rhythm Machine</h3><span class="new2">New in 2.0</span></div>
+    <p class="pitch">A drum machine built for rock songs, with real sampled kits that play the strokes a drummer plays. Now on iPad.</p>
+    <ul><li>Eight pads with flams, rimshots, cross-stick, open hats, china, ride bell and cowbell</li><li>Straight and triplet grids per drum, time signatures from 2/4 to 12/8, and swing</li><li>Build songs in sections, then export WAV, stems, MIDI and a PDF arrangement sheet</li><li>Eight sampled kits, and Spaces that put any kit in a studio, club, hall, arena or cathedral</li><li>Keeps playing with your iPhone locked, with controls on the Lock Screen and in Control Center</li><li>Deleted a pattern or song? Get it back from Recently Deleted for 30 days</li></ul>
+    <div class="meta"><span>iPhone</span><span>iPad</span><span>Portrait and landscape on iPad</span><span>Works offline</span><span>iCloud Drive library</span></div>
+    <div class="shots tall" role="list" aria-label="Z/1K Rhythm Machine screenshots"><img data-shot="t12-z1k-01.jpg" alt="Your drummer, anywhere" loading="lazy"><img data-shot="t12-z1k-02.jpg" alt="Build whole songs" loading="lazy"><img data-shot="t12-z1k-03.jpg" alt="Eight real kits, any room" loading="lazy"><img data-shot="t12-z1k-04.jpg" alt="Take it to GarageBand" loading="lazy"><img data-shot="t12-z1k-05.jpg" alt="Never lose a beat" loading="lazy"><img data-shot="t12-z1k-06.jpg" alt="Edit a section in one place" loading="lazy"><img data-shot="t12-z1k-07.jpg" alt="Made for everyone" loading="lazy"><img data-shot="t12-z1k-08.jpg" alt="Make it yours: twelve hardware skins" loading="lazy"><img data-shot="t12-z1k-09.jpg" alt="Also on iPad" loading="lazy"><img data-shot="t12-z1k-10.jpg" alt="Free. No ads. No account." loading="lazy"></div>
+    <div class="acts"><a class="badge" href="https://apps.apple.com/us/app/z-1k/id6829933363" target="_blank" rel="noopener" aria-label="Download Z/1K Rhythm Machine on the App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="alt"><small>Download on the</small><b>App Store</b></span></a><a class="tl" href="/manual-z1k">Manual</a><a class="tl" href="/support#z1k">Support</a><a class="tl" href="/privacy#z1k">Privacy</a></div>
+  </div>
+</article>
+
+<article class="app" id="z12" aria-labelledby="z12-h">
+  <div class="t12-appicon" data-mono="12"><img data-icon="t12-icon-z12.png" width="132" height="132" alt="Z/12 Fretboard Trainer app icon"></div>
+  <div class="body">
+    <div class="app-top"><h3 id="z12-h">Z/12 Fretboard Trainer</h3><span class="new2">New in 2.0</span></div>
+    <p class="pitch">Learn where every note lives on the neck, a few minutes a day. Every answer is tapped, never multiple choice.</p>
+    <ul><li>Name it: a fret lights up, you tap its name</li><li>Find it: read a note on the staff and tap every place it is played</li><li>Study it: label the neck by key and scale, or switch to scale degrees</li><li>Watch the neck turn gold: missed spots warm to red, cool as you get them right, and turn gold once you've learned them</li><li>Streaks, a week-by-week history slider and Home Screen widgets</li><li>Guitar (6–8 strings), bass (4–6), ukulele and banjo, in standard, drop and open tunings</li></ul>
+    <div class="meta"><span>iPhone</span><span>iPad</span><span>Any orientation on iPad</span><span>Works offline</span><span>Home Screen widget</span></div>
+    <div class="shots" role="list" aria-label="Z/12 Fretboard Trainer screenshots"><img data-shot="t12-z12-01.jpg" alt="Watch the neck turn gold" loading="lazy"><img data-shot="t12-z12-02.jpg" alt="Master the fretboard" loading="lazy"><img data-shot="t12-z12-03.jpg" alt="Master a spot. It turns gold." loading="lazy"><img data-shot="t12-z12-04.jpg" alt="See how far you've come" loading="lazy"><img data-shot="t12-z12-05.jpg" alt="Build a streak" loading="lazy"><img data-shot="t12-z12-06.jpg" alt="Now on iPad. Hold it any way." loading="lazy"><img data-shot="t12-z12-07.jpg" alt="Up to 24 frets, up to 8 strings" loading="lazy"><img data-shot="t12-z12-08.jpg" alt="Your instrument. Your fretboard." loading="lazy"><img data-shot="t12-z12-09.jpg" alt="Study any key. See it on the neck." loading="lazy"><img data-shot="t12-z12-10.jpg" alt="Real recorded tones" loading="lazy"><img data-shot="t12-z12-11.jpg" alt="Premium craft. Free, with nothing to unlock." loading="lazy"></div>
+    <div class="acts"><a class="badge" href="https://apps.apple.com/us/app/z-12/id6831384236" target="_blank" rel="noopener" aria-label="Download Z/12 Fretboard Trainer on the App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="alt"><small>Download on the</small><b>App Store</b></span></a><a class="tl" href="/manual-z12">Manual</a><a class="tl" href="/support#z12">Support</a><a class="tl" href="/privacy#z12">Privacy</a></div>
+  </div>
+</article>
+
+<article class="app" id="zrunner" aria-labelledby="zrunner-h">
+  <div class="t12-appicon" data-mono="Run"><img data-icon="t12-icon-zrunner.png" width="132" height="132" alt="Z/Runner Arpeggio Trainer app icon"></div>
+  <div class="body">
+    <div class="app-top"><h3 id="zrunner-h">Z/Runner Arpeggio Trainer</h3></div>
+    <p class="pitch">Understand how arpeggios and tapping runs are built from the chords underneath them.</p>
+    <ul><li>Spell: tap every note of the chord shown</li><li>Arp: find each chord tone inside a box or along one string</li><li>Tap: build 3-, 4- and 5-note tapping patterns from chords and chord changes</li><li>Replay any answer at 60–200 bpm and loop it to play along</li></ul>
+    <div class="meta"><span>iPhone</span><span>Landscape</span><span>Guitar and bass</span></div>
+    <div class="shots" role="list" aria-label="Z/Runner Arpeggio Trainer screenshots"><img data-shot="t12-zrunner-01.jpg" alt="Build tapping patterns from chord tones" loading="lazy"><img data-shot="t12-zrunner-02.jpg" alt="Up one mode, shift, down another" loading="lazy"><img data-shot="t12-zrunner-03.jpg" alt="Spell any chord. See it everywhere." loading="lazy"><img data-shot="t12-zrunner-04.jpg" alt="Arpeggios through real changes" loading="lazy"><img data-shot="t12-zrunner-05.jpg" alt="Read a tap pattern. Name the chord." loading="lazy"><img data-shot="t12-zrunner-06.jpg" alt="Guitar or bass, 4 to 8 strings" loading="lazy"></div>
+    <div class="acts"><a class="badge" href="https://apps.apple.com/us/app/z-runner-arpeggio-trainer/id6831396911" target="_blank" rel="noopener" aria-label="Download Z/Runner Arpeggio Trainer on the App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="alt"><small>Download on the</small><b>App Store</b></span></a><a class="tl" href="/manual-zrunner">Manual</a><a class="tl" href="/support#zrunner">Support</a><a class="tl" href="/privacy#zrunner">Privacy</a></div>
+  </div>
+</article>
+
+<article class="app" id="zpitch" aria-labelledby="zpitch-h">
+  <div class="t12-appicon" data-mono="Pi"><img data-icon="t12-icon-zpitch.png" width="132" height="132" alt="Z/Pitch Ear Trainer app icon"></div>
+  <div class="body">
+    <div class="app-top"><h3 id="zpitch-h">Z/Pitch Ear Trainer</h3></div>
+    <p class="pitch">Ear training for notes, intervals and chords, with a song to remember every interval by.</p>
+    <ul><li>Notes, intervals up to two octaves, and chords, including jazz voicings</li><li>Learn: every interval tied to a public-domain song you already know</li><li>Seven voices, from grand piano and electric piano to organ and harpsichord, all played on the device</li><li>The ones you miss come back more often until they stick</li><li>Plays with the silent switch on, and keeps the screen awake while you practice</li></ul>
+    <div class="meta"><span>iPhone</span><span>Landscape</span><span>Works offline</span></div>
+    <div class="shots" role="list" aria-label="Z/Pitch Ear Trainer screenshots"><img data-shot="t12-zpitch-01.jpg" alt="Hear it. Name it." loading="lazy"><img data-shot="t12-zpitch-02.jpg" alt="A song for every interval" loading="lazy"><img data-shot="t12-zpitch-03.jpg" alt="From triads to 13ths" loading="lazy"><img data-shot="t12-zpitch-04.jpg" alt="Past the octave" loading="lazy"><img data-shot="t12-zpitch-05.jpg" alt="Miss it? Try again." loading="lazy"><img data-shot="t12-zpitch-06.jpg" alt="Seven keyboard voices" loading="lazy"></div>
+    <div class="acts"><a class="badge" href="https://apps.apple.com/us/app/z-pitch-ear-trainer/id6831390860" target="_blank" rel="noopener" aria-label="Download Z/Pitch Ear Trainer on the App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="alt"><small>Download on the</small><b>App Store</b></span></a><a class="tl" href="/manual-zpitch">Manual</a><a class="tl" href="/support#zpitch">Support</a><a class="tl" href="/privacy#zpitch">Privacy</a></div>
+  </div>
+</article>
+
+<article class="app" id="z440" aria-labelledby="z440-h">
+  <div class="t12-appicon" data-mono="44"><img data-icon="t12-icon-z440.png" width="132" height="132" alt="Z/440 Strobe Tuner app icon"></div>
+  <div class="body">
+    <div class="app-top"><h3 id="z440-h">Z/440 Strobe Tuner</h3></div>
+    <p class="pitch">Modeled after the strobe tuners pros trust: incredibly accurate, with a premium user experience.</p>
+    <ul><li>Seven strobe rings, one per octave, inside a ring of the twelve notes</li><li>The pitch heard next to the pitch it should be, to a tenth of a hertz</li><li>Measures the fundamental alone, for sub-cent accuracy on real strings</li><li>Sweetened B for guitar, following your tuning; calibration from 430 to 450 Hz</li><li>Fourteen skins, and a reference tone that plays with the silent switch on</li><li>Made for iPhone and iPad, from a music stand to Split View</li></ul>
+    <div class="meta"><span>iPhone</span><span>iPad</span><span>Works offline</span></div>
+    <div class="shots" role="list" aria-label="Z/440 Strobe Tuner screenshots"><img data-shot="t12-z440-01.jpg" alt="Strobe-tuner accurate. Premium user experience." loading="lazy"><img data-shot="t12-z440-02.jpg" alt="Strobe stops. You're in tune." loading="lazy"><img data-shot="t12-z440-03.jpg" alt="Fourteen looks. Pick yours." loading="lazy"><img data-shot="t12-z440-04.jpg" alt="Sweetened B, in your tuning." loading="lazy"><img data-shot="t12-z440-05.jpg" alt="Tap a note. Tune string by string." loading="lazy"><img data-shot="t12-z440-06.jpg" alt="Every hertz, to the tenth." loading="lazy"><img data-shot="t12-z440-07.jpg" alt="Go retro. Classic grayscale." loading="lazy"></div>
+    <div class="acts"><span class="status soon">Coming soon</span><a class="tl" href="/manual-z440">Manual</a><a class="tl" href="/support#z440">Support</a><a class="tl" href="/privacy#z440">Privacy</a></div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="band block" id="promise">
+  <div class="in">
+    <div class="sec-head"><p class="eyebrow">The deal</p><h2>Free. Quiet. Yours.</h2><p>Every app works the same way: you open it and practice. Nothing to sign up for and nothing watching you.</p></div>
+    <div class="promises">
+      <div><b>Free</b><span>No ads, no subscriptions, no in-app purchases.</span></div>
+      <div><b>No account</b><span>No sign-up, no login, no password.</span></div>
+      <div><b>No tracking</b><span>No analytics. Your progress stays on your device.</span></div>
+      <div><b>Offline</b><span>Sounds and lessons are built into each app.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="in two">
+    <div class="panel">
+      <p class="eyebrow">Email updates</p>
+      <h3>Hear when an app ships</h3>
+      <p>A short note when an app lands on the App Store or gets something new. Nothing else.</p>
+            <div class="signup"><a class="btn amber" href="mailto:hellocleveland@theresonly12notes.com?subject=Email%20updates&amp;body=Please%20add%20me%20to%20the%20There's%20Only%2012%20Notes%20email%20updates.">Email me to sign up</a></div>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Contact</p>
+      <h3>Questions, bugs, ideas</h3>
+      <p>Found a wrong note or a bug? Want a tuning, kit or drill added? Write in. Every email gets read.</p>
+      <div class="addr"><code id="t12-addr">hellocleveland@theresonly12notes.com</code><button class="btn ghost" type="button" id="t12-copy">Copy</button></div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  /* image addresses come from the header code (Code Injection › Header) */
+  (window.T12_IMAGES_READY||Promise.resolve(window.T12_IMAGES||{})).then(function(IMG){ function url(n){return IMG[n]||'';}
+  document.querySelectorAll('.t12 [data-icon]').forEach(function(im){im.onerror=function(){im.remove();};var u=url(im.getAttribute('data-icon')); if(u) im.src=u; else im.remove();});
+  document.querySelectorAll('.t12 [data-shot]').forEach(function(im){im.onerror=function(){im.remove();};var u=url(im.getAttribute('data-shot')); if(u) im.src=u; else { var f=im.closest&&im.closest('figure'); (f||im).remove(); }});
+  });
+  var c=document.getElementById('t12-copy'); if(c){c.onclick=function(){var t=document.getElementById('t12-addr').textContent;
+    var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy';},1500);};
+    var sel=function(){getSelection().selectAllChildren(document.getElementById('t12-addr'));};
+    try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}};}
+})();
+</script>

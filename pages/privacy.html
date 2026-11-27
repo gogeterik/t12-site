@@ -1,0 +1,186 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: same light, single-look site as before (paper, ebony band, amber), now a five-app studio page.
+   Everything is scoped under .t12 so it can be pasted into Squarespace Code Blocks. */
+.t12{
+  --paper:#f3f4f7; --card:#ffffff; --rule:#d6dae3; --ink:#1b2130; --muted:#5a6377;
+  --amber:#9a6a12; --amber-soft:#f1e3c4; --ebony:#231c17; --pearl:#e8e2d3; --gold:#e0ab4a;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.55; text-align:left;
+}
+.t12 *{box-sizing:border-box}
+.t12 a{color:inherit}
+.t12 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.t12 .in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .eyebrow{font:700 .75rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+.t12 h1,.t12 h2,.t12 h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance}
+.t12 .btn{display:inline-block;font:700 1rem var(--f-body);text-decoration:none;border-radius:10px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.t12 .btn.ghost{background:transparent;color:var(--ink)}
+.t12 .btn.amber{background:var(--amber);border-color:var(--amber);color:#fffaf0}
+
+/* hero */
+.t12 .hero{padding-block:52px 24px;display:grid;gap:20px}
+.t12 .hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.6rem);line-height:.95;letter-spacing:-.035em;margin:0}
+.t12 .lede{max-width:40ch;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);margin:0}
+.t12 .twelve{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:760px}
+.t12 .twelve span{aspect-ratio:1;max-width:100%;display:grid;place-items:center;border-radius:50%;font:700 clamp(.58rem,1.9vw,.95rem) var(--f-mono);background:var(--pearl);color:var(--ebony);border:2px solid var(--ebony)}
+.t12 .twelve span.blk{background:var(--ebony);color:var(--pearl)}
+@media (prefers-reduced-motion:no-preference){.t12 .twelve span{animation:t12pop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*45ms)}}
+@keyframes t12pop{from{transform:scale(.6)}}
+.t12 .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+.t12 section.block{padding-block:52px}
+.t12 .sec-head{display:grid;gap:6px;margin-bottom:24px}
+.t12 .sec-head h2{font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.025em;line-height:1.05;margin:0}
+.t12 .sec-head p{margin:0;color:var(--muted);max-width:60ch}
+
+/* app list: one row per app, the app icon on the left */
+.t12 .apps{display:grid;gap:16px}
+.t12 .app{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;scroll-margin-top:80px}
+/* The icon frame: rounds and sizes whatever image is placed in it. With no image, it shows the lettered tile. */
+.t12 .icon{position:relative;display:grid;place-items:center;width:132px;aspect-ratio:1;max-width:100%;border-radius:22.5%;overflow:hidden;background:var(--ebony);box-shadow:0 0 0 1px rgba(27,33,48,.08),0 10px 24px -14px rgba(27,33,48,.55)}
+.t12 .icon::before{content:attr(data-mono);font:800 2.1rem var(--f-display);letter-spacing:-.03em;color:var(--gold)}
+.t12 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t12 .body{display:grid;gap:10px;align-content:start;min-width:0}
+.t12 .app-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.t12 .app h3{margin:0;font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1.1}
+.t12 .status{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.t12 .status.soon{background:var(--amber-soft);color:#6b4a0c}
+.t12 .status.live{background:#dcefe0;color:#1f5a2e}
+.t12 .status.dev{background:#e6e9ef;color:var(--muted)}
+.t12 .app .pitch{margin:0;font-size:1.08rem}
+.t12 .app ul{margin:0;padding-left:1.15em;color:var(--muted);display:grid;gap:3px;font-size:.97rem}
+.t12 .meta{display:flex;flex-wrap:wrap;gap:8px}
+.t12 .meta span{font:600 .78rem var(--f-mono);border:1.5px solid var(--rule);border-radius:999px;padding:4px 11px;color:var(--muted)}
+.t12 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:.92rem}
+.t12 .links a{color:var(--amber);text-underline-offset:3px}
+@media (max-width:620px){.t12 .app{grid-template-columns:1fr}.t12 .icon{width:88px}.t12 .icon::before{font-size:1.4rem}}
+
+/* ebony band */
+.t12 .band{background:var(--ebony);color:var(--pearl);position:relative;overflow:hidden}
+.t12 .band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(207,200,184,.16) 27px 29px);pointer-events:none}
+.t12 .band .in{position:relative}
+.t12 .band h2{color:#fff8ea}
+.t12 .band .sec-head p{color:rgba(232,226,211,.8)}
+.t12 .band .eyebrow{color:var(--gold)}
+.t12 .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t12 .promises div{border:1.5px solid rgba(232,226,211,.35);border-radius:12px;padding:14px 16px}
+.t12 .promises b{display:block;font:800 1.15rem var(--f-display);color:#fff8ea}
+.t12 .promises span{font-size:.92rem;color:rgba(232,226,211,.8)}
+
+/* email + contact */
+.t12 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.t12 .panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.t12 .panel h3{font-size:1.45rem;margin:0;letter-spacing:-.015em}
+.t12 .panel p{margin:0;color:var(--muted)}
+.t12 .signup{display:flex;flex-wrap:wrap;gap:10px}
+.t12 .signup input{flex:1 1 220px;min-width:0;font:1rem var(--f-body);padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+.t12 .addr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.t12 .addr code{font:700 .98rem var(--f-mono);background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;user-select:all;overflow-wrap:anywhere}
+.t12 .note{font:600 .8rem var(--f-mono);color:var(--muted);border:1px dashed var(--rule);border-radius:8px;padding:8px 10px}
+
+/* document pages (privacy, support) */
+.t12 .doc{max-width:760px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .doc h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:6px 0 10px}
+.t12 .doc h2{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--rule);scroll-margin-top:80px}
+.t12 .doc h3{font-weight:700;font-size:1.12rem;margin:24px 0 6px}
+.t12 .doc p,.t12 .doc ul{margin:0 0 14px}
+.t12 .doc ul{padding-left:1.2em}.t12 .doc li{margin:4px 0}
+.t12 .doc a{color:var(--amber);text-underline-offset:3px;overflow-wrap:anywhere}
+.t12 .doc .sub{color:var(--muted)}
+.t12 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.t12 .jump a{font:700 .85rem var(--f-mono);text-decoration:none;border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 13px;color:var(--ink)}
+.t12 .jump a:hover{border-color:var(--amber)}
+.t12 .tbl{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.t12 table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+.t12 th,.t12 td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.t12 tr:last-child td{border-bottom:0}
+.t12 th{font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.t12 td:first-child{font-weight:700;white-space:nowrap}
+.t12 .faq p strong:first-child{display:block;margin-top:16px}
+
+/* screenshots, App Store badge, version tag (2026-11-17) */
+.t12 .new2{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#dcefe0;color:#1f5a2e;white-space:nowrap}
+.t12 .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.t12 .shots img{flex:none;display:block;height:150px;width:auto;border-radius:10px;border:1px solid var(--rule);scroll-snap-align:start;background:var(--paper)}
+.t12 .shots.tall img{height:300px}
+.t12 .shots:empty{display:none}
+.t12 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-weight:700;font-size:.92rem}
+.t12 .acts a.tl{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);text-underline-offset:3px}
+.t12 .badge{display:inline-block;line-height:0;border-radius:9px}
+.t12 .badge img{height:44px;width:auto;display:block}
+.t12 .badge .alt{display:none}
+.t12 .badge.noimg{line-height:1.05;background:#000;color:#fff;text-decoration:none;padding:6px 14px;border-radius:9px}
+.t12 .badge.noimg .alt{display:flex;flex-direction:column}.t12 .badge.noimg .alt small{font-size:.62rem}.t12 .badge.noimg .alt b{font-size:1.15rem}
+.t12 .callout{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;margin:6px 0 18px}
+.t12 .callout p{margin:0}
+@media (max-width:620px){.t12 .shots img{height:120px}.t12 .shots.tall img{height:240px}}
+</style>
+<div class="t12"><article class="doc">
+<p class="eyebrow">There's Only 12 Notes</p>
+    <h1>Privacy Policy</h1>
+    <p class="sub">Effective November 27, 2026. This policy covers every There's Only 12 Notes app for iPhone and iPad: Z/1K Rhythm Machine, Z/12 Fretboard Trainer, Z/Runner Arpeggio Trainer, Z/Pitch Ear Trainer and Z/440 Strobe Tuner. The apps are made by Erik Fong.</p>
+
+    <h2 id="summary">The short version</h2>
+    <p>We don't collect anything. None of the apps has accounts, analytics, advertising, tracking or third-party code. We never receive your practice data, your patterns or your songs, and we never sell or share anything, because we don't have it.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>App</th><th>Data collected</th><th>Saved on your device</th><th>Leaves your device only if you choose</th></tr></thead>
+        <tbody>
+          <tr><td>Z/1K Rhythm Machine</td><td>None</td><td>Library file (patterns, songs, covers), mixes, settings</td><td>Your library in your own iCloud Drive, files you export and share, feedback email</td></tr>
+          <tr><td>Z/12 Fretboard Trainer</td><td>None</td><td>Settings, progress, streaks and stats</td><td>Progress image you share, feedback email</td></tr>
+          <tr><td>Z/Runner Arpeggio Trainer</td><td>None</td><td>Settings and best streak</td><td>Anything you share, feedback email</td></tr>
+          <tr><td>Z/Pitch Ear Trainer</td><td>None</td><td>Settings and progress</td><td>Feedback email</td></tr>
+          <tr><td>Z/440 Strobe Tuner</td><td>None (the microphone is heard on the device, never recorded)</td><td>Settings and skin</td><td>Feedback email</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <nav class="jump" aria-label="Apps">
+      <a href="#z1k">Z/1K Rhythm Machine</a><a href="#z12">Z/12 Fretboard Trainer</a><a href="#zrunner">Z/Runner Arpeggio Trainer</a><a href="#zpitch">Z/Pitch Ear Trainer</a><a href="#z440">Z/440 Strobe Tuner</a>
+    </nav>
+
+    <h2 id="all">All apps</h2>
+    <h3>What stays on your device</h3>
+    <p>Your settings and progress are saved on your iPhone or iPad, and nowhere else unless you turn on iCloud Drive in Z/1K (below). They are included when you back up your device, and deleting an app removes them.</p>
+    <h3>Reminders</h3>
+    <p>If an app offers a daily practice reminder and you turn it on, your iPhone schedules it. Nothing is sent to us.</p>
+    <h3>Feedback</h3>
+    <p>Feedback in an app opens your own Mail app with a pre-filled email to hellocleveland@theresonly12notes.com. You can read and edit everything before you send. We use your email address only to reply, and we don't add you to any list.</p>
+    <h3>Email updates on this website</h3>
+    <p>If you email us to sign up for updates, we use your address only to tell you when an app ships or changes, and we take you off the list as soon as you ask. We never share it.</p>
+    <h3>Payments</h3>
+    <p>The apps are free and have no in-app purchases, so they never ask for or handle payment details.</p>
+
+    <h2 id="z1k">Z/1K Rhythm Machine</h2>
+    <p><strong>Your library.</strong> Your patterns, songs, spaces and settings are kept in one Z/1K Library file on your iPhone or iPad, which you can see in the Files app. If you turn on Settings › Sync and storage › Keep library in iCloud Drive, that file lives in your own iCloud Drive so your other devices can open it. Apple stores it; we can't see or read it.</p>
+    <p><strong>Exports.</strong> WAV files, stems, MIDI files, arrangement sheets and Z/1K backup files are made on your device. They go only where you send them. Song titles, credits and cover art you add are written into those files.</p>
+    <p><strong>Lock Screen.</strong> When a pattern or song plays with your iPhone locked, its title, artist and cover show on the Lock Screen and in Control Center. That's handled by your iPhone; nothing is sent to us.</p>
+    <p><strong>Recently Deleted.</strong> Patterns and songs you delete stay in your library file for 30 days so you can get them back, then they're removed.</p>
+    <p><strong>Drum sounds.</strong> The sampled kits are bundled in the app. Nothing is downloaded.</p>
+
+    <h2 id="z12">Z/12 Fretboard Trainer</h2>
+    <p>Your streaks, accuracy, practice map and settings are stored on your iPhone or iPad. The Home Screen widget reads them on your device; nothing leaves it. The Share button makes a progress image on the device; it goes only where you send it.</p>
+
+    <h2 id="zrunner">Z/Runner Arpeggio Trainer</h2>
+    <p>Your settings and your best streak are stored on your iPhone. Nothing else is kept.</p>
+
+    <h2 id="zpitch">Z/Pitch Ear Trainer</h2>
+    <p>Your settings and progress are stored on your iPhone. Every sound is played by the app on the device, and the microphone is never used.</p>
+
+    <h2 id="z440">Z/440 Strobe Tuner</h2>
+    <p><strong>Microphone.</strong> Z/440 is a tuner, so it asks for the microphone to hear the note you play. The sound is analyzed on your iPhone or iPad as it arrives, only to find its pitch, and is never recorded, saved or sent anywhere. You can turn microphone access off at any time in the Settings app › Z/440.</p>
+    <p><strong>Settings.</strong> Your skin, calibration, tuning and Sweetened B are stored on your device.</p>
+
+    <h2 id="children">Children</h2>
+    <p>Z/1K Rhythm Machine is intended for ages 13 and up. Z/12 Fretboard Trainer, Z/Runner Arpeggio Trainer, Z/Pitch Ear Trainer and Z/440 Strobe Tuner are suitable for all ages. None of the apps collect information from anyone, including children.</p>
+
+    <h2 id="changes">Changes</h2>
+    <p>If this policy changes, we'll update this page and the date at the top.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about privacy: <a href="mailto:hellocleveland@theresonly12notes.com">hellocleveland@theresonly12notes.com</a></p>
+</article></div>

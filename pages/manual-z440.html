@@ -1,0 +1,177 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: same light, single-look site as before (paper, ebony band, amber), manual pages.
+   Everything is scoped under .t12 so it can be pasted into Squarespace Code Blocks. */
+.t12{
+  --paper:#f3f4f7; --card:#ffffff; --rule:#d6dae3; --ink:#1b2130; --muted:#5a6377;
+  --amber:#9a6a12; --amber-soft:#f1e3c4; --ebony:#231c17; --pearl:#e8e2d3; --gold:#e0ab4a;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.55; text-align:left;
+}
+.t12 *{box-sizing:border-box}
+.t12 a{color:inherit}
+.t12 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.t12 .in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .eyebrow{font:700 .75rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+.t12 h1,.t12 h2,.t12 h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance}
+.t12 .btn{display:inline-block;font:700 1rem var(--f-body);text-decoration:none;border-radius:10px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.t12 .btn.ghost{background:transparent;color:var(--ink)}
+.t12 .btn.amber{background:var(--amber);border-color:var(--amber);color:#fffaf0}
+
+/* hero */
+.t12 .hero{padding-block:52px 24px;display:grid;gap:20px}
+.t12 .hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.6rem);line-height:.95;letter-spacing:-.035em;margin:0}
+.t12 .lede{max-width:40ch;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);margin:0}
+.t12 .twelve{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:760px}
+.t12 .twelve span{aspect-ratio:1;max-width:100%;display:grid;place-items:center;border-radius:50%;font:700 clamp(.58rem,1.9vw,.95rem) var(--f-mono);background:var(--pearl);color:var(--ebony);border:2px solid var(--ebony)}
+.t12 .twelve span.blk{background:var(--ebony);color:var(--pearl)}
+@media (prefers-reduced-motion:no-preference){.t12 .twelve span{animation:t12pop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*45ms)}}
+@keyframes t12pop{from{transform:scale(.6)}}
+.t12 .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+.t12 section.block{padding-block:52px}
+.t12 .sec-head{display:grid;gap:6px;margin-bottom:24px}
+.t12 .sec-head h2{font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.025em;line-height:1.05;margin:0}
+.t12 .sec-head p{margin:0;color:var(--muted);max-width:60ch}
+
+/* app list: one row per app, the app icon on the left */
+.t12 .apps{display:grid;gap:16px}
+.t12 .app{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;scroll-margin-top:80px}
+/* The icon frame: rounds and sizes whatever image is placed in it. With no image, it shows the lettered tile. */
+.t12 .icon{position:relative;display:grid;place-items:center;width:132px;aspect-ratio:1;max-width:100%;border-radius:22.5%;overflow:hidden;background:var(--ebony);box-shadow:0 0 0 1px rgba(27,33,48,.08),0 10px 24px -14px rgba(27,33,48,.55)}
+.t12 .icon::before{content:attr(data-mono);font:800 2.1rem var(--f-display);letter-spacing:-.03em;color:var(--gold)}
+.t12 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t12 .body{display:grid;gap:10px;align-content:start;min-width:0}
+.t12 .app-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.t12 .app h3{margin:0;font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1.1}
+.t12 .status{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.t12 .status.soon{background:var(--amber-soft);color:#6b4a0c}
+.t12 .status.live{background:#dcefe0;color:#1f5a2e}
+.t12 .status.dev{background:#e6e9ef;color:var(--muted)}
+.t12 .app .pitch{margin:0;font-size:1.08rem}
+.t12 .app ul{margin:0;padding-left:1.15em;color:var(--muted);display:grid;gap:3px;font-size:.97rem}
+.t12 .meta{display:flex;flex-wrap:wrap;gap:8px}
+.t12 .meta span{font:600 .78rem var(--f-mono);border:1.5px solid var(--rule);border-radius:999px;padding:4px 11px;color:var(--muted)}
+.t12 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:.92rem}
+.t12 .links a{color:var(--amber);text-underline-offset:3px}
+@media (max-width:620px){.t12 .app{grid-template-columns:1fr}.t12 .icon{width:88px}.t12 .icon::before{font-size:1.4rem}}
+
+/* ebony band */
+.t12 .band{background:var(--ebony);color:var(--pearl);position:relative;overflow:hidden}
+.t12 .band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(207,200,184,.16) 27px 29px);pointer-events:none}
+.t12 .band .in{position:relative}
+.t12 .band h2{color:#fff8ea}
+.t12 .band .sec-head p{color:rgba(232,226,211,.8)}
+.t12 .band .eyebrow{color:var(--gold)}
+.t12 .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t12 .promises div{border:1.5px solid rgba(232,226,211,.35);border-radius:12px;padding:14px 16px}
+.t12 .promises b{display:block;font:800 1.15rem var(--f-display);color:#fff8ea}
+.t12 .promises span{font-size:.92rem;color:rgba(232,226,211,.8)}
+
+/* email + contact */
+.t12 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.t12 .panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.t12 .panel h3{font-size:1.45rem;margin:0;letter-spacing:-.015em}
+.t12 .panel p{margin:0;color:var(--muted)}
+.t12 .signup{display:flex;flex-wrap:wrap;gap:10px}
+.t12 .signup input{flex:1 1 220px;min-width:0;font:1rem var(--f-body);padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+.t12 .addr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.t12 .addr code{font:700 .98rem var(--f-mono);background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;user-select:all;overflow-wrap:anywhere}
+.t12 .note{font:600 .8rem var(--f-mono);color:var(--muted);border:1px dashed var(--rule);border-radius:8px;padding:8px 10px}
+
+/* document pages (privacy, support) */
+.t12 .doc{max-width:760px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .doc h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:6px 0 10px}
+.t12 .doc h2{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--rule);scroll-margin-top:80px}
+.t12 .doc h3{font-weight:700;font-size:1.12rem;margin:24px 0 6px}
+.t12 .doc p,.t12 .doc ul{margin:0 0 14px}
+.t12 .doc ul{padding-left:1.2em}.t12 .doc li{margin:4px 0}
+.t12 .doc a{color:var(--amber);text-underline-offset:3px;overflow-wrap:anywhere}
+.t12 .doc .sub{color:var(--muted)}
+.t12 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.t12 .jump a{font:700 .85rem var(--f-mono);text-decoration:none;border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 13px;color:var(--ink)}
+.t12 .jump a:hover{border-color:var(--amber)}
+.t12 .tbl{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.t12 table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+.t12 th,.t12 td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.t12 tr:last-child td{border-bottom:0}
+.t12 th{font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.t12 td:first-child{font-weight:700;white-space:nowrap}
+.t12 .faq p strong:first-child{display:block;margin-top:16px}
+
+/* screenshots, App Store badge, version tag (2026-11-17) */
+.t12 .new2{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#dcefe0;color:#1f5a2e;white-space:nowrap}
+.t12 .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.t12 .shots img{flex:none;display:block;height:150px;width:auto;border-radius:10px;border:1px solid var(--rule);scroll-snap-align:start;background:var(--paper)}
+.t12 .shots.tall img{height:300px}
+.t12 .shots:empty{display:none}
+.t12 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-weight:700;font-size:.92rem}
+.t12 .acts a.tl{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);text-underline-offset:3px}
+.t12 .badge{display:inline-block;line-height:0;border-radius:9px}
+.t12 .badge img{height:44px;width:auto;display:block}
+.t12 .badge .alt{display:none}
+.t12 .badge.noimg{line-height:1.05;background:#000;color:#fff;text-decoration:none;padding:6px 14px;border-radius:9px}
+.t12 .badge.noimg .alt{display:flex;flex-direction:column}.t12 .badge.noimg .alt small{font-size:.62rem}.t12 .badge.noimg .alt b{font-size:1.15rem}
+.t12 .callout{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;margin:6px 0 18px}
+.t12 .callout p{margin:0}
+@media (max-width:620px){.t12 .shots img{height:120px}.t12 .shots.tall img{height:240px}}
+
+/* manual */
+.t12 .man{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .man > header h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:6px 0 10px}
+.t12 .man .sub{color:var(--muted);margin:0;max-width:62ch}
+.t12 .mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.t12 .mtabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none}
+.t12 .mtabs a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.t12 .mapp{padding-top:18px;scroll-margin-top:80px}
+.t12 .mapp + .mapp{border-top:1px solid var(--rule);margin-top:40px}
+.t12 .mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.t12 .mhead h2{margin:0;font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2rem);letter-spacing:-.025em}
+.t12 .ver{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#dcefe0;color:#1f5a2e}
+.t12 .plat{font:600 .78rem var(--f-mono);color:var(--muted)}
+.t12 .intro{font-size:1.08rem;margin:10px 0 18px;max-width:62ch}
+.t12 .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 10px;padding:0;list-style:none;counter-reset:none}
+.t12 .toc a{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.3}
+.t12 .toc a:hover{border-color:var(--amber)}
+.t12 .toc .n,.t12 .topic h3 .n{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 .78rem var(--f-body);background:var(--paper);border:1.5px solid var(--rule);color:var(--ink)}
+.t12 .toc .n.star,.t12 .topic h3 .n.star{background:var(--gold);border-color:var(--gold);color:var(--ebony)}
+.t12 .topic{padding-top:26px;scroll-margin-top:80px}
+.t12 .topic h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-weight:800;font-size:1.35rem;letter-spacing:-.015em}
+.t12 .topic .sum{margin:0 0 12px;color:var(--muted)}
+.t12 .topic figure{margin:0 0 14px}
+.t12 .topic figure img{display:block;max-width:100%;height:auto;max-height:360px;width:auto;border-radius:12px;border:1px solid var(--rule)}
+.t12 .topic ol{margin:0 0 14px;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.t12 .topic ol li::marker{font-weight:800;color:var(--amber)}
+.t12 .topic p{margin:0 0 12px;max-width:68ch}
+.t12 .boxes{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 6px}
+.t12 .box{flex:1 1 260px;min-width:0;border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--rule)}
+.t12 .box.tip{background:#fffaf0;border-color:var(--gold)}
+.t12 .box b{display:block;font:700 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.t12 .box p{margin:0}
+.t12 .top{display:inline-block;margin-top:8px;font-size:.88rem;font-weight:700;color:var(--amber)}
+.t12 .faqn p strong:first-child{display:block;margin-top:10px}
+.t12 [hidden]{display:none!important}
+.t12 .mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:22px}.t12 .mcard{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}.t12 .mcard:hover{border-color:var(--amber)}.t12 .mcard b{font:800 1.15rem var(--f-display)}.t12 .mcard span{color:var(--muted);font-size:.95rem}.t12 .crumb{font-size:.92rem;font-weight:700;color:var(--amber)}
+</style>
+<div class="t12"><div class="man">
+<header><a class="crumb" href="/manual">‹ All manuals</a>
+<nav class="mtabs" aria-label="Manuals"><a href="/manual-z1k" aria-current="false">Z/1K Rhythm Machine</a><a href="/manual-z12" aria-current="false">Z/12 Fretboard Trainer</a><a href="/manual-zrunner" aria-current="false">Z/Runner Arpeggio Trainer</a><a href="/manual-zpitch" aria-current="false">Z/Pitch Ear Trainer</a><a href="/manual-z440" aria-current="true">Z/440 Strobe Tuner</a></nav></header>
+<section class="mapp" aria-labelledby="z440-mh">
+<div class="mhead"><h2 id="z440-mh">Z/440 Strobe Tuner</h2><span class="ver">Version 1.5</span><span class="plat">iPhone · Coming to the App Store</span></div>
+<p class="intro">Z/440 is a strobe tuner for iPhone. Play a note and seven strobe rings show how far you are from pitch, down to a fraction of a cent.</p>
+<ol class="toc" id="topics" aria-label="Z/440 Strobe Tuner topics"><li><a href="#new-in-1-5"><span class="n star">★</span><span>New in 1.5: sub-cent accuracy</span></a></li><li><a href="#getting-started"><span class="n">1</span><span>Getting started</span></a></li><li><a href="#reading-the-strobe"><span class="n">2</span><span>Reading the strobe</span></a></li><li><a href="#reading-the-hertz"><span class="n">3</span><span>Reading the hertz</span></a></li><li><a href="#auto-and-held-notes"><span class="n">4</span><span>Auto and held notes</span></a></li><li><a href="#sweetened-b-and-tunings"><span class="n">5</span><span>Sweetened B and tunings</span></a></li><li><a href="#calibration"><span class="n">6</span><span>Calibration</span></a></li><li><a href="#reference-tone"><span class="n">7</span><span>Reference tone</span></a></li><li><a href="#skins"><span class="n">8</span><span>Skins</span></a></li><li><a href="#microphone-access"><span class="n">9</span><span>Microphone access</span></a></li><li><a href="#faq"><span class="n">10</span><span>FAQ</span></a></li></ol>
+<section class="topic" id="new-in-1-5"><h3><span class="n star">★</span>New in 1.5: sub-cent accuracy</h3><p class="sum">Z/440 now measures each note's true fundamental, the way a mechanical strobe does.</p><figure><img data-shot="t12-z440-01.jpg" alt="Z/440 Strobe Tuner: Strobe-tuner accurate. Premium user experience." loading="lazy"></figure><p>1.5 is the first version of Z/440 on the App Store. Its big change is how it measures pitch.</p><p><strong>Reads the fundamental alone.</strong> A real string's overtones run a little sharp, which made the old reading about 2 cents sharp. Once a note settles, Z/440 now compares it against a pure tone at that pitch for up to about a third of a second and reads the drift between them.</p><p><strong>Skips the pick attack.</strong> The first moment of a plucked note always rings sharp, so Z/440 waits it out before it refines the reading.</p><p><strong>Hears low strings better.</strong> When the phone's microphone can barely hear a low string's fundamental, such as a 5-string bass's low B, Z/440 measures the overtone an octave up and halves it.</p><p><strong>Answers the peg sooner.</strong> Refined readings are steadier, so they're smoothed less and the strobe follows your tuning peg faster.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="getting-started"><h3><span class="n">1</span>Getting started</h3><p class="sum">Open Z/440, allow the microphone and play a note.</p><ol><li>Turn your iPhone sideways; Z/440 runs in landscape only.</li><li>On the welcome page, tap <strong>Let's Go</strong>.</li><li>When iOS asks for the microphone, tap <strong>Allow</strong>.</li><li>Play one note on your instrument, close to the phone.</li><li>Watch the note name in the middle and the strobe rings around it.</li><li>Turn your tuning peg until the strobe stops moving and the screen behind the note lights up.</li><li>Tap the Settings button (the sliders icon at top right) to change settings, and tap <strong>‹ Tuner</strong> to come back.</li></ol><p>Z/440 hears notes from about 27 Hz to 2.1 kHz, which covers a 5-string bass's low B up to the top of a flute.</p><p>To see the welcome page again, open Settings, tap the <strong>About</strong> tab and tap <strong>Replay onboarding</strong>.</p><div class="boxes"><div class="box tip"><b>Tip</b><p>Tune one string at a time and let the others stop ringing, so Z/440 hears a single clear note.</p></div></div><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="reading-the-strobe"><h3><span class="n">2</span>Reading the strobe</h3><p class="sum">The stripes drift when you're off and stand still when you're in tune.</p><figure><img data-shot="t12-z440-02.jpg" alt="Z/440 Strobe Tuner: Strobe stops. You're in tune." loading="lazy"></figure><p>The half circle holds seven rings, one for each octave, with the lowest octave on the inside. The ring for the octave you're playing is the brightest; the rings next to it are dimmer.</p><p>When you're sharp, the stripes move left to right. When you're flat, they move right to left. The faster they move, the further off you are.</p><p>Each ring moves twice as fast as the one inside it, so the outer rings show even a cent or two of error. If you're far off, a ring moves too fast to follow and turns into an even haze.</p><p>When you get within 3 cents, a colored arc starts to fill the inner edge of the rings from left to right. Hold it there for about a third of a second and Z/440 locks: the screen behind the note lights up, two ripples run out across the rings, the outline glows and the note's cell on the band lights in the lock color.</p><p>Once locked, it stays locked until you drift more than 6 cents away, so a little wobble in the string won't break it.</p><p>The band around the outside shows the twelve notes. The note you're playing lights up there too.</p><div class="boxes"><div class="box tip"><b>Tip</b><p>Tune up to the note from slightly flat; the stripes slow down, stop and lock.</p></div></div><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="reading-the-hertz"><h3><span class="n">3</span>Reading the hertz</h3><p class="sum">Under the note, Z/440 shows the pitch it hears and the pitch the note should be.</p><figure><img data-shot="t12-z440-06.jpg" alt="Z/440 Strobe Tuner: Every hertz, to the tenth." loading="lazy"></figure><p>The line under the note name shows two numbers in hertz, to a tenth: the pitch Z/440 hears, an arrow, then the pitch that note should be. For example, 437.7 → 440.0 Hz means your A is a little flat.</p><p>The target includes your <strong>Calibration</strong> and, on the B string's note, <strong>Sweetened B</strong>.</p><p>When nothing is playing, the note shows a dash (—) and the line reads no signal. If you're holding a note, you see that note with a padlock and the line reads target, then the note's pitch in hertz.</p><p>When <strong>Reference tone</strong> is on, · tone appears at the end of this line.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="auto-and-held-notes"><h3><span class="n">4</span>Auto and held notes</h3><p class="sum">Let Z/440 follow what you play, or hold one note and tune string by string.</p><figure><img data-shot="t12-z440-05.jpg" alt="Z/440 Strobe Tuner: Tap a note. Tune string by string." loading="lazy"></figure><ol><li>Tap a note name on the outer band to hold that note.</li><li>Check that a padlock appears next to the note and the other note names dim.</li><li>Play your string; the strobe now compares it against the held note in whatever octave is closest.</li><li>Tap a different note name to hold that one instead.</li><li>Tap the held note again to go back to Auto, where Z/440 follows the note you play.</li></ol><p>You can also switch this in Settings: turn off <strong>Auto</strong> to hold the note currently shown, and turn it on again to follow what you play.</p><p>Holding a note helps when a string is far out of tune. In Auto, Z/440 shows whichever note you're closest to, so a string tuned way low may read as the wrong note.</p><p>Z/440 always starts in Auto when you open it.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="sweetened-b-and-tunings"><h3><span class="n">5</span>Sweetened B and tunings</h3><p class="sum">Tune your B string a few cents flat so chords ring sweeter, in your tuning.</p><figure><img data-shot="t12-z440-04.jpg" alt="Z/440 Strobe Tuner: Sweetened B, in your tuning." loading="lazy"></figure><ol><li>Tap the Settings button (the sliders icon at top right).</li><li>Under <strong>Guitar / Bass</strong>, turn on <strong>Sweetened B</strong>.</li><li>In the <strong>Tuning</strong> row, tap <strong>‹</strong> or <strong>›</strong> until your tuning shows.</li><li>In the <strong>How flat</strong> row, tap <strong>−</strong> or <strong>+</strong> to set how many cents flat your B string should read in tune.</li><li>Tap <strong>‹ Tuner</strong> and tune your B string until the strobe stops.</li></ol><p>The tunings are Standard, E♭ standard, D standard, C standard, Drop D, Drop C♯, Drop C, Open G, Open D, Open E and DADGAD. The text under <strong>Tuning</strong> tells you which note your B string is in that tuning, such as B♭ in E♭ standard or A in DADGAD.</p><p><strong>How flat</strong> goes from 2 to 20 cents. The default is 13.</p><p>Sweetened B changes only that one note in that one octave: the note your second string plays. Every other note, including the same note in other octaves, tunes to normal pitch.</p><p>When Sweetened B is on, the hertz line shows the lowered target for that note. The <strong>Tuning</strong> and <strong>How flat</strong> rows are dimmed while Sweetened B is off.</p><div class="boxes"><div class="box tip"><b>Tip</b><p>If you play in more than one tuning, change the <strong>Tuning</strong> row each time you retune so the sweetening lands on the right note.</p></div></div><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="calibration"><h3><span class="n">6</span>Calibration</h3><p class="sum">Set the pitch of A from 430 to 450 Hz to match your band.</p><ol><li>Tap the Settings button (the sliders icon at top right).</li><li>Under <strong>Tuning</strong>, find <strong>Calibration</strong>.</li><li>Tap <strong>−</strong> or <strong>+</strong> to lower or raise A by 1 Hz at a time.</li><li>Tap <strong>‹ Tuner</strong> to go back to tuning.</li></ol><p>Most bands tune to A = 440 Hz, the default. Some orchestras and bands tune to 442.</p><p>Calibration moves every note, the strobe, the hertz target and the <strong>Reference tone</strong> together.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="reference-tone"><h3><span class="n">7</span>Reference tone</h3><p class="sum">Hear the note shown, even with the silent switch on.</p><ol><li>Tap the Settings button (the sliders icon at top right).</li><li>Under <strong>Tuning</strong>, turn on <strong>Reference tone</strong>.</li><li>Tap <strong>‹ Tuner</strong>; you'll hear the note shown on the tuner.</li><li>Turn <strong>Reference tone</strong> off in Settings when you're done.</li></ol><p>The tone is a soft sine with a little overtone, close to a pitch pipe. It plays through the speaker even with the silent switch on.</p><p>It plays the note in the middle of the tuner. When nothing is playing in Auto, that's A at your calibration. When you hold a note, it plays the held note. As you play, it follows the note Z/440 hears.</p><p>The tone plays the note at standard pitch. It doesn't include the Sweetened B offset.</p><p>The tone turns off each time you open Z/440, and it pauses while the app is in the background.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="skins"><h3><span class="n">8</span>Skins</h3><p class="sum">Pick one of fourteen looks for the whole tuner.</p><figure><img data-shot="t12-z440-03.jpg" alt="Z/440 Strobe Tuner: Fourteen looks. Pick yours." loading="lazy"></figure><ol><li>Tap the Settings button (the sliders icon at top right).</li><li>Tap the <strong>Skin</strong> tab.</li><li>Tap a tile to change the look; the name of the current skin shows at the top.</li><li>For Kitchen Appliance and Grayscale, tap <strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong> next to <strong>Appearance</strong>.</li><li>Tap <strong>‹ Tuner</strong> to see it.</li></ol><p>The skins are Kitchen Appliance, Sonar, x86, Ringside, Foundation, BR, Smell the Glove, Grayscale, Midnight Blue, Main Event, Round One and Ectoplasm. Kitchen Appliance and Grayscale each come in light and dark, which makes fourteen looks on twelve tiles.</p><p><strong>Appearance</strong> only changes Kitchen Appliance and Grayscale. <strong>System</strong> follows your iPhone's light or dark mode. The other skins always look the same.</p><p>In Grayscale, the screen behind the note inverts when you're in tune.</p><p>Your skin and Appearance are remembered the next time you open Z/440.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="microphone-access"><h3><span class="n">9</span>Microphone access</h3><p class="sum">Z/440 needs the microphone to hear your note, and it never records.</p><ol><li>If you see <strong>Z/440 can't hear you</strong>, tap <strong>Open Settings</strong>.</li><li>In the Settings app, turn on <strong>Microphone</strong> for Z/440.</li><li>Go back to Z/440; the tuner comes back on its own.</li><li>To use Z/440 without the microphone, tap <strong>Use the reference tone only</strong> instead.</li></ol><p>Z/440 asks for the microphone when you tap <strong>Let's Go</strong> on the welcome page. If you tap <strong>Don't Allow</strong>, you'll see the <strong>Z/440 can't hear you</strong> screen.</p><p>Sound from the microphone is analyzed on your iPhone as it arrives. It's never recorded, saved or sent anywhere, and Z/440 works offline.</p><p>Plugging in or unplugging headphones, or taking a phone call, doesn't stop the tuner.</p><div class="boxes"><div class="box tip"><b>Tip</b><p>Hold the phone close to your instrument, because Z/440 treats very quiet notes as silence.</p></div></div><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="faq"><h3><span class="n">10</span>FAQ</h3><p class="sum">Quick answers to common questions.</p><div class="faqn"><p><strong>Which way is flat?</strong> Stripes moving right to left mean you're flat. Left to right means sharp.</p><p><strong>Why does my string read as the wrong note?</strong> In Auto, Z/440 names the note you're closest to. If a string is far out, tap the note you want on the band to hold it, then tune up or down to it.</p><p><strong>What instruments does it work with?</strong> Anything that plays a steady pitch from about 27 Hz to 2.1 kHz, from a 5-string bass's low B to the top of a flute. Guitar, bass, ukulele, violin, cello, winds and your voice all work.</p><p><strong>Why does the strobe keep moving on a low bass string?</strong> Low strings are hard for a phone microphone to hear. Play close to the phone, let the note ring after you pluck, and watch the brightest ring.</p><p><strong>Will the screen turn off while I tune?</strong> No. <strong>Keep screen on</strong>, under <strong>Screen</strong> in Settings, is on by default. Turn it off if you want your iPhone to lock as usual.</p><p><strong>Which settings does Z/440 remember?</strong> Calibration, Sweetened B with its tuning and amount, Keep screen on, your skin and Appearance. Auto and Reference tone reset each time you open the app.</p><p><strong>Does it work on iPad?</strong> Not in version 1.5. Z/440 is for iPhone, in landscape.</p><p><strong>How do I send feedback?</strong> In Settings, tap the <strong>Feedback</strong> tab, type your note and tap <strong>Send</strong>. It opens Mail with your message to hellocleveland@theresonly12notes.com. <strong>Rate Z/440</strong> and <strong>Share Z/440</strong> are on the same tab.</p><p><strong>Where do I get it?</strong> Z/440 is coming soon to the App Store. It will be free, with no ads, no account and no in-app purchases.</p></div><a class="top" href="#topics">Back to topics</a></section>
+</section>
+</div></div>
+<script>
+(function(){
+  /* image addresses come from the header code (Code Injection › Header) */
+  (window.T12_IMAGES_READY||Promise.resolve(window.T12_IMAGES||{})).then(function(IMG){ function url(n){return IMG[n]||'';}
+  document.querySelectorAll('.t12 [data-shot]').forEach(function(im){im.onerror=function(){var f=im.closest('figure');(f||im).remove();};var u=url(im.getAttribute('data-shot')); if(u) im.src=u; else { var f=im.closest&&im.closest('figure'); (f||im).remove(); }});
+  });
+})();
+</script>
