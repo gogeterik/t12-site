@@ -30,7 +30,8 @@
     ['Z/12 Fretboard Trainer','https://apps.apple.com/us/app/z-12/id6831384236'],
     ['Z/Runner Arpeggio Trainer','https://apps.apple.com/us/app/z-runner-arpeggio-trainer/id6831396911'],
     ['Z/Pitch Ear Trainer','https://apps.apple.com/us/app/z-pitch-ear-trainer/id6831390860'],
-    ['Z/440 Strobe Tuner','']   /* not on the App Store yet: links to its card on the home page */
+    ['Z/440 Strobe Tuner','','z440'],   /* not on the App Store yet: links to its card on the home page */
+    ['Z/120 Pendulum Metronome','','z120']
   ];
   var HELP=[['Manual','/manual'],['Support','/support'],['Privacy','/privacy'],['Legal','/legal']];
   var EMAIL='hellocleveland@theresonly12notes.com';
@@ -40,7 +41,7 @@
     var dots='';for(var i=0;i<12;i++) dots+='<i class="'+([1,3,6,8,10].indexOf(i)>-1?'b':'')+'"></i>';
     var apps=APPS.map(function(a){
       return a[1] ? '<li><a href="'+esc(a[1])+'" target="_blank" rel="noopener">'+esc(a[0])+'</a></li>'
-                  : '<li><a href="/#z440">'+esc(a[0])+'<span class="soon">coming soon</span></a></li>';
+                  : '<li><a href="/#'+a[2]+'">'+esc(a[0])+'<span class="soon">coming soon</span></a></li>';
     }).join('');
     var help=HELP.map(function(h){return '<li><a href="'+esc(h[1])+'">'+esc(h[0])+'</a></li>';}).join('');
     var f=document.createElement('footer');
