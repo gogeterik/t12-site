@@ -69,9 +69,12 @@
 
   function ready() { return new Promise(function (go) { if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go); }); }
 
-  var page = ROUTES[path];
+  // A page not in ROUTES uses the file named after its address (/manual-z120 → pages/manual-z120.html),
+  // so a new page works even while jsDelivr still serves an older copy of this file.
+  var page = ROUTES[path] || (/^\/[a-z0-9-]+$/.test(path) ? path.slice(1) : null);
   Promise.all([base(), ready()]).then(function (r) {
     var B = r[0]; window.T12_BASE = B;
+    if (!ROUTES[path] && !document.querySelector('[data-t12]')) page = null;
     var files = [get(B + 'parts/header.html'), page ? get(B + 'pages/' + page + '.html') : null, get(B + 'parts/footer.html')];
     return Promise.all(files.map(function (f) { return f && f.catch(function () { return null; }); })).then(function (h) {
       var holder = function () { var d = document.createElement('div'); d.className = 't12-part'; document.body.appendChild(d); return d; };
