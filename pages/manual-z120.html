@@ -1,0 +1,177 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: same light, single-look site as before (paper, ebony band, amber), manual pages.
+   Everything is scoped under .t12 so it can be pasted into Squarespace Code Blocks. */
+.t12{
+  --paper:#f3f4f7; --card:#ffffff; --rule:#d6dae3; --ink:#1b2130; --muted:#5a6377;
+  --amber:#9a6a12; --amber-soft:#f1e3c4; --ebony:#231c17; --pearl:#e8e2d3; --gold:#e0ab4a;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.55; text-align:left;
+}
+.t12 *{box-sizing:border-box}
+.t12 a{color:inherit}
+.t12 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.t12 .in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .eyebrow{font:700 .75rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+.t12 h1,.t12 h2,.t12 h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance}
+.t12 .btn{display:inline-block;font:700 1rem var(--f-body);text-decoration:none;border-radius:10px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.t12 .btn.ghost{background:transparent;color:var(--ink)}
+.t12 .btn.amber{background:var(--amber);border-color:var(--amber);color:#fffaf0}
+
+/* hero */
+.t12 .hero{padding-block:52px 24px;display:grid;gap:20px}
+.t12 .hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.6rem);line-height:.95;letter-spacing:-.035em;margin:0}
+.t12 .lede{max-width:40ch;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);margin:0}
+.t12 .twelve{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:760px}
+.t12 .twelve span{aspect-ratio:1;max-width:100%;display:grid;place-items:center;border-radius:50%;font:700 clamp(.58rem,1.9vw,.95rem) var(--f-mono);background:var(--pearl);color:var(--ebony);border:2px solid var(--ebony)}
+.t12 .twelve span.blk{background:var(--ebony);color:var(--pearl)}
+@media (prefers-reduced-motion:no-preference){.t12 .twelve span{animation:t12pop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*45ms)}}
+@keyframes t12pop{from{transform:scale(.6)}}
+.t12 .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+.t12 section.block{padding-block:52px}
+.t12 .sec-head{display:grid;gap:6px;margin-bottom:24px}
+.t12 .sec-head h2{font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.025em;line-height:1.05;margin:0}
+.t12 .sec-head p{margin:0;color:var(--muted);max-width:60ch}
+
+/* app list: one row per app, the app icon on the left */
+.t12 .apps{display:grid;gap:16px}
+.t12 .app{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;scroll-margin-top:80px}
+/* The icon frame: rounds and sizes whatever image is placed in it. With no image, it shows the lettered tile. */
+.t12 .icon{position:relative;display:grid;place-items:center;width:132px;aspect-ratio:1;max-width:100%;border-radius:22.5%;overflow:hidden;background:var(--ebony);box-shadow:0 0 0 1px rgba(27,33,48,.08),0 10px 24px -14px rgba(27,33,48,.55)}
+.t12 .icon::before{content:attr(data-mono);font:800 2.1rem var(--f-display);letter-spacing:-.03em;color:var(--gold)}
+.t12 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t12 .body{display:grid;gap:10px;align-content:start;min-width:0}
+.t12 .app-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.t12 .app h3{margin:0;font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1.1}
+.t12 .status{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.t12 .status.soon{background:var(--amber-soft);color:#6b4a0c}
+.t12 .status.live{background:#dcefe0;color:#1f5a2e}
+.t12 .status.dev{background:#e6e9ef;color:var(--muted)}
+.t12 .app .pitch{margin:0;font-size:1.08rem}
+.t12 .app ul{margin:0;padding-left:1.15em;color:var(--muted);display:grid;gap:3px;font-size:.97rem}
+.t12 .meta{display:flex;flex-wrap:wrap;gap:8px}
+.t12 .meta span{font:600 .78rem var(--f-mono);border:1.5px solid var(--rule);border-radius:999px;padding:4px 11px;color:var(--muted)}
+.t12 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:.92rem}
+.t12 .links a{color:var(--amber);text-underline-offset:3px}
+@media (max-width:620px){.t12 .app{grid-template-columns:1fr}.t12 .icon{width:88px}.t12 .icon::before{font-size:1.4rem}}
+
+/* ebony band */
+.t12 .band{background:var(--ebony);color:var(--pearl);position:relative;overflow:hidden}
+.t12 .band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(207,200,184,.16) 27px 29px);pointer-events:none}
+.t12 .band .in{position:relative}
+.t12 .band h2{color:#fff8ea}
+.t12 .band .sec-head p{color:rgba(232,226,211,.8)}
+.t12 .band .eyebrow{color:var(--gold)}
+.t12 .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t12 .promises div{border:1.5px solid rgba(232,226,211,.35);border-radius:12px;padding:14px 16px}
+.t12 .promises b{display:block;font:800 1.15rem var(--f-display);color:#fff8ea}
+.t12 .promises span{font-size:.92rem;color:rgba(232,226,211,.8)}
+
+/* email + contact */
+.t12 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.t12 .panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.t12 .panel h3{font-size:1.45rem;margin:0;letter-spacing:-.015em}
+.t12 .panel p{margin:0;color:var(--muted)}
+.t12 .signup{display:flex;flex-wrap:wrap;gap:10px}
+.t12 .signup input{flex:1 1 220px;min-width:0;font:1rem var(--f-body);padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+.t12 .addr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.t12 .addr code{font:700 .98rem var(--f-mono);background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;user-select:all;overflow-wrap:anywhere}
+.t12 .note{font:600 .8rem var(--f-mono);color:var(--muted);border:1px dashed var(--rule);border-radius:8px;padding:8px 10px}
+
+/* document pages (privacy, support) */
+.t12 .doc{max-width:760px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .doc h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:6px 0 10px}
+.t12 .doc h2{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--rule);scroll-margin-top:80px}
+.t12 .doc h3{font-weight:700;font-size:1.12rem;margin:24px 0 6px}
+.t12 .doc p,.t12 .doc ul{margin:0 0 14px}
+.t12 .doc ul{padding-left:1.2em}.t12 .doc li{margin:4px 0}
+.t12 .doc a{color:var(--amber);text-underline-offset:3px;overflow-wrap:anywhere}
+.t12 .doc .sub{color:var(--muted)}
+.t12 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.t12 .jump a{font:700 .85rem var(--f-mono);text-decoration:none;border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 13px;color:var(--ink)}
+.t12 .jump a:hover{border-color:var(--amber)}
+.t12 .tbl{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.t12 table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+.t12 th,.t12 td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.t12 tr:last-child td{border-bottom:0}
+.t12 th{font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.t12 td:first-child{font-weight:700;white-space:nowrap}
+.t12 .faq p strong:first-child{display:block;margin-top:16px}
+
+/* screenshots, App Store badge, version tag (2026-11-17) */
+.t12 .new2{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#dcefe0;color:#1f5a2e;white-space:nowrap}
+.t12 .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.t12 .shots img{flex:none;display:block;height:150px;width:auto;border-radius:10px;border:1px solid var(--rule);scroll-snap-align:start;background:var(--paper)}
+.t12 .shots.tall img{height:300px}
+.t12 .shots:empty{display:none}
+.t12 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-weight:700;font-size:.92rem}
+.t12 .acts a.tl{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);text-underline-offset:3px}
+.t12 .badge{display:inline-block;line-height:0;border-radius:9px}
+.t12 .badge img{height:44px;width:auto;display:block}
+.t12 .badge .alt{display:none}
+.t12 .badge.noimg{line-height:1.05;background:#000;color:#fff;text-decoration:none;padding:6px 14px;border-radius:9px}
+.t12 .badge.noimg .alt{display:flex;flex-direction:column}.t12 .badge.noimg .alt small{font-size:.62rem}.t12 .badge.noimg .alt b{font-size:1.15rem}
+.t12 .callout{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;margin:6px 0 18px}
+.t12 .callout p{margin:0}
+@media (max-width:620px){.t12 .shots img{height:120px}.t12 .shots.tall img{height:240px}}
+
+/* manual */
+.t12 .man{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t12 .man > header h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:6px 0 10px}
+.t12 .man .sub{color:var(--muted);margin:0;max-width:62ch}
+.t12 .mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.t12 .mtabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none}
+.t12 .mtabs a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.t12 .mapp{padding-top:18px;scroll-margin-top:80px}
+.t12 .mapp + .mapp{border-top:1px solid var(--rule);margin-top:40px}
+.t12 .mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.t12 .mhead h2{margin:0;font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2rem);letter-spacing:-.025em}
+.t12 .ver{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#dcefe0;color:#1f5a2e}
+.t12 .plat{font:600 .78rem var(--f-mono);color:var(--muted)}
+.t12 .intro{font-size:1.08rem;margin:10px 0 18px;max-width:62ch}
+.t12 .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 10px;padding:0;list-style:none;counter-reset:none}
+.t12 .toc a{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.3}
+.t12 .toc a:hover{border-color:var(--amber)}
+.t12 .toc .n,.t12 .topic h3 .n{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 .78rem var(--f-body);background:var(--paper);border:1.5px solid var(--rule);color:var(--ink)}
+.t12 .toc .n.star,.t12 .topic h3 .n.star{background:var(--gold);border-color:var(--gold);color:var(--ebony)}
+.t12 .topic{padding-top:26px;scroll-margin-top:80px}
+.t12 .topic h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-weight:800;font-size:1.35rem;letter-spacing:-.015em}
+.t12 .topic .sum{margin:0 0 12px;color:var(--muted)}
+.t12 .topic figure{margin:0 0 14px}
+.t12 .topic figure img{display:block;max-width:100%;height:auto;max-height:360px;width:auto;border-radius:12px;border:1px solid var(--rule)}
+.t12 .topic ol{margin:0 0 14px;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.t12 .topic ol li::marker{font-weight:800;color:var(--amber)}
+.t12 .topic p{margin:0 0 12px;max-width:68ch}
+.t12 .boxes{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 6px}
+.t12 .box{flex:1 1 260px;min-width:0;border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--rule)}
+.t12 .box.tip{background:#fffaf0;border-color:var(--gold)}
+.t12 .box b{display:block;font:700 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.t12 .box p{margin:0}
+.t12 .top{display:inline-block;margin-top:8px;font-size:.88rem;font-weight:700;color:var(--amber)}
+.t12 .faqn p strong:first-child{display:block;margin-top:10px}
+.t12 [hidden]{display:none!important}
+.t12 .mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:22px}.t12 .mcard{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}.t12 .mcard:hover{border-color:var(--amber)}.t12 .mcard b{font:800 1.15rem var(--f-display)}.t12 .mcard span{color:var(--muted);font-size:.95rem}.t12 .crumb{font-size:.92rem;font-weight:700;color:var(--amber)}
+</style>
+<div class="t12"><div class="man">
+<header><a class="crumb" href="/manual">‹ All manuals</a>
+<nav class="mtabs" aria-label="Manuals"><a href="/manual-z1k" aria-current="false">Z/1K Rhythm Machine</a><a href="/manual-z12" aria-current="false">Z/12 Fretboard Trainer</a><a href="/manual-zrunner" aria-current="false">Z/Runner Arpeggio Trainer</a><a href="/manual-zpitch" aria-current="false">Z/Pitch Ear Trainer</a><a href="/manual-z440" aria-current="false">Z/440 Strobe Tuner</a><a href="/manual-z120" aria-current="true">Z/120 Pendulum Metronome</a></nav></header>
+<section class="mapp" aria-labelledby="z120-mh">
+<div class="mhead"><h2 id="z120-mh">Z/120 Pendulum Metronome</h2><span class="ver">Version 1.0</span><span class="plat">iPhone</span></div>
+<p class="intro">Z/120 is a pendulum metronome for iPhone. A weighted pendulum swings over a curved tempo gauge, right on every beat, with any time signature, swing, a tempo ramp and a drone on any note.</p>
+<ol class="toc" id="topics" aria-label="Z/120 Pendulum Metronome topics"><li><a href="#getting-started"><span class="n">1</span><span>Getting started</span></a></li><li><a href="#setting-the-tempo"><span class="n">2</span><span>Setting the tempo</span></a></li><li><a href="#tap-tempo"><span class="n">3</span><span>Tap tempo</span></a></li><li><a href="#time-signature-subdivisions-and-swing"><span class="n">4</span><span>Time signature, subdivisions and swing</span></a></li><li><a href="#accents"><span class="n">5</span><span>Accents</span></a></li><li><a href="#sounds-and-feel"><span class="n">6</span><span>Sounds and feel</span></a></li><li><a href="#ramp"><span class="n">7</span><span>Ramp</span></a></li><li><a href="#the-drone"><span class="n">8</span><span>The drone</span></a></li><li><a href="#playing-with-your-iphone-locked"><span class="n">9</span><span>Playing with your iPhone locked</span></a></li><li><a href="#widgets"><span class="n">10</span><span>Widgets</span></a></li><li><a href="#skins"><span class="n">11</span><span>Skins</span></a></li><li><a href="#bruised"><span class="n">12</span><span>Bruised</span></a></li><li><a href="#faq"><span class="n">13</span><span>FAQ</span></a></li></ol>
+<section class="topic" id="getting-started"><h3><span class="n">1</span>Getting started</h3><p class="sum">Open Z/120, set a tempo and press Play.</p><ol><li>Hold your iPhone upright; Z/120 runs in portrait.</li><li>On the welcome page, tap <strong>Let's Go</strong>.</li><li>Press the Play key at bottom right. The pendulum swings to each beat and a lamp lights for every beat in the bar.</li><li>Drag the pendulum up for slower or down for faster.</li><li>Press the Play key again (it shows Stop while it plays) to stop.</li></ol><p>The keys under the meter sit in three rows. Top: the tap-tempo key (a fingerprint), <strong>−</strong>, <strong>+</strong> and Settings (the sliders icon). Middle: the Click / Ramp switch and the time key (4/4 and a note). Bottom: the drone key with <strong>‹</strong> and <strong>›</strong> either side, and Play.</p><p>The counter at the top right shows the tempo. The logo at the top left glows while Z/120 plays.</p><p>Settings has five tabs: <strong>Sounds</strong>, <strong>Ramp</strong>, <strong>Drone</strong>, <strong>Screen</strong> and <strong>App</strong>. Tap the tick at the top to close it.</p><p>To see the welcome page again, open Settings, tap the <strong>App</strong> tab and tap <strong>Replay welcome</strong>.</p><div class="boxes"><div class="box tip"><b>Tip</b><p>Z/120 opens at 120 BPM in 4/4, on Woodblock 1. Every change you make is kept for next time.</p></div></div><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="setting-the-tempo"><h3><span class="n">2</span>Setting the tempo</h3><p class="sum">Drag the pendulum, tap − and +, type a number or step through the tempo names.</p><figure><img data-shot="t12-z120-01.jpg" alt="Z/120 Pendulum Metronome: Your new favorite metronome" loading="lazy"></figure><p>The tempo runs from 40 to 220 BPM. The weight sits on the arc for the tempo, which is drawn in red, like the scale on a wind-up metronome. 40 is on the outside and 220 on the inside, with a red zone from 180.</p><p><strong>Drag the pendulum.</strong> Drag up for slower or down for faster, as if you were sliding the weight up or down the rod. You feel a light click for every BPM.</p><p><strong>− and +.</strong> Tap to move one BPM. Hold to step through the tempo names, landing on each one's usual tempo: Largo 46, Larghetto 63, Adagio 71, Andante 92, Moderato 114, Allegro 138, Vivace 166, Presto 188 and Prestissimo 208.</p><p><strong>Type it.</strong> Tap the counter at the top right, type a tempo from 40 to 220 and tap the tick.</p><p>The counter's drums roll to each new tempo, up when it rises and down when it falls. With Reduce Motion on, the digits change without rolling.</p><p>The pendulum reaches the end of its swing exactly on the beat, so you can follow it out of the corner of your eye.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="tap-tempo"><h3><span class="n">3</span>Tap tempo</h3><p class="sum">Tap the fingerprint key in time to set the tempo.</p><ol><li>Tap the fingerprint key (top left of the keys) in time with the music or the tempo in your head.</li><li>From the second tap, the tempo follows your taps. Keep tapping and it settles on the average of your last few taps.</li><li>Stop tapping. The tempo stays where you left it.</li></ol><p>The key lights on each tap. While the click is stopped, the beat lamps light one by one with your taps, round the bar.</p><p>Pause for two seconds and the next tap starts a new count.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="time-signature-subdivisions-and-swing"><h3><span class="n">4</span>Time signature, subdivisions and swing</h3><p class="sum">One sheet sets the meter, the clicks inside each beat and the swing.</p><figure><img data-shot="t12-z120-03.jpg" alt="Z/120 Pendulum Metronome: Any meter, any feel" loading="lazy"></figure><ol><li>Tap the time key (it shows the time signature and a note).</li><li>Under <strong>Bar</strong>, use <strong>−</strong> and <strong>+</strong> to set <strong>Beats per bar</strong>, from 1 to 15.</li><li>Tap a <strong>Beat note</strong>: 2, 4, 8 or 16. The tempo counts this note.</li><li>Under <strong>Subdivision</strong>, pick <strong>Quarters</strong>, <strong>8ths</strong>, <strong>Triplets</strong> or <strong>16ths</strong>.</li><li>Under <strong>Swing</strong>, pick <strong>Off</strong>, <strong>8ths</strong> or <strong>16ths</strong>, and drag <strong>Amount</strong>.</li><li>Tap the tick to close the sheet.</li></ol><p>Subdivisions play the click's ghost sound, a little quieter than the beat.</p><p><strong>Swing on 8ths</strong> makes the "and" of each beat land late. <strong>Swing on 16ths</strong> makes every second 16th land late. The amount runs from 0 to 50%: 33% is a triplet shuffle and 50% is a dotted feel.</p><p>Swing moves the clicks between the beats, so you hear it only with <strong>8ths</strong> or <strong>16ths</strong> subdivisions. It's off with triplets.</p><p>6/8, 9/8 and 12/8 start with an accent on every third beat. Every other time signature starts with an accent on beat 1.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="accents"><h3><span class="n">5</span>Accents</h3><p class="sum">Tap a beat lamp to make it an accent, a beat, a ghost note or a rest.</p><figure><img data-shot="t12-z120-04.jpg" alt="Z/120 Pendulum Metronome: Accent any beat" loading="lazy"></figure><ol><li>Tap a beat lamp under the meter.</li><li>Each tap steps it on: <strong>Accent</strong>, <strong>Beat</strong>, <strong>Ghost</strong>, <strong>Mute</strong>, then back to Accent.</li><li>The change plays from the next time that beat comes round, even while Z/120 plays.</li></ol><p>The bulb's size and color show which it is: Accent is the biggest, Ghost is small and dim, and Mute is crossed out. Beat 1, and the first beat of each group in 6/8, 9/8 and 12/8, are a different color.</p><p>Each time signature keeps its own pattern, so changing 7/8 doesn't change your 4/4.</p><p>To start a time signature over, tap the time key and tap <strong>Reset accents</strong> (it names the time signature, such as Reset 4/4 accents).</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="sounds-and-feel"><h3><span class="n">6</span>Sounds and feel</h3><p class="sum">Pick a click, how accents sound, the volume, a haptic tap and a count-in.</p><ol><li>Tap Settings (the sliders icon) and tap the <strong>Sounds</strong> tab.</li><li>Under <strong>Click</strong>, tap a sound to hear it and choose it.</li><li>Under <strong>Accents are</strong>, pick <strong>Louder</strong>, <strong>Higher</strong> or <strong>Both</strong>.</li><li>Drag <strong>Click volume</strong>.</li><li>Under <strong>Feel</strong>, turn on <strong>Haptic tap on every beat</strong> or <strong>Flash the screen on beat 1</strong>, and pick a <strong>Count-in before Play</strong>.</li></ol><p>The ten clicks are Woodblock 1 and 2, Cowbell, Sidestick, Hi-hat, Semi-open hi-hat, Hand clap 1 and 2, and Beep 1 and 2. Each has its own accent, beat and ghost sound.</p><p>The haptic tap is stronger on accents.</p><p><strong>Count-in</strong> plays one or two bars before the first real beat. Its clicks play a fifth higher, and a panel over the meter shows COUNT-IN and the beat number.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="ramp"><h3><span class="n">7</span>Ramp</h3><p class="sum">Start at one tempo and speed up bar by bar to a target.</p><figure><img data-shot="t12-z120-02.jpg" alt="Z/120 Pendulum Metronome: Speed up as you go" loading="lazy"></figure><ol><li>Tap Settings (the sliders icon) and tap the <strong>Ramp</strong> tab.</li><li>Set <strong>Start</strong> and <strong>Target</strong>, then <strong>Step</strong> (how many BPM it goes up) and <strong>Every</strong> (how many bars between steps).</li><li>Under <strong>At the target</strong>, pick <strong>Hold</strong>, <strong>Start over</strong> or <strong>Stop</strong>.</li><li>Close Settings and tap the steps icon on the Click / Ramp switch.</li><li>Press Play. Z/120 starts at your start tempo and goes up by the step until it reaches the target.</li></ol><p>The note under the Ramp settings tells you how many bars the ramp takes, and about how long, from start to target.</p><p>On the gauge, the stretch from start to target glows behind the scale, brighter over the part you've already played.</p><p>Ramp starts with these settings: 96 to 140 BPM, +4 BPM every 2 bars, then Hold.</p><p>To go back to a steady tempo, tap the metronome icon on the Click / Ramp switch.</p><div class="boxes"><div class="box tip"><b>Tip</b><p>Add a count-in (Settings › Sounds › Count-in before Play) to get ready before the ramp starts.</p></div></div><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="the-drone"><h3><span class="n">8</span>The drone</h3><p class="sum">Play a note to tune and play along with, on its own or with the click.</p><figure><img data-shot="t12-z120-05.jpg" alt="Z/120 Pendulum Metronome: Play with a drone" loading="lazy"></figure><ol><li>Tap the drone key (the wave) to play the note it shows. Tap it again to stop.</li><li>Tap <strong>‹</strong> or <strong>›</strong> to move the note down or up a semitone. Past B or C it carries into the next octave.</li><li>Hold the drone key to open Settings › Drone.</li><li>Under <strong>Drone</strong>, pick a sound: <strong>Pure</strong>, <strong>Organ</strong>, <strong>Bowed</strong>, <strong>Bagpipe</strong>, <strong>Keys</strong> or <strong>Tanpura</strong>.</li><li>Tap a note on the ring to play it. Tap the note that's playing, or the middle of the ring, to stop.</li><li>Pick an <strong>Octave</strong> from 1 to 4.</li></ol><p>The drone has nothing to do with the click: it starts and stops on its own, and changing it never stops the click.</p><p><strong>Tanpura</strong> plucks four strings in turn, like the drone behind Indian classical music: the fifth below, the note twice and the note an octave down. <strong>Bagpipe</strong> plays two drones on the note and a bass an octave below. Organ is the sound Z/120 starts with.</p><p>Under <strong>Sound</strong>, drag <strong>Drone volume</strong>. Under <strong>Tuning</strong>, set <strong>A =</strong> from 430 to 450 Hz; 440 is standard.</p><p><strong>Keep the drone on when the click stops</strong> is on at first. Turn it off and stopping the click stops the drone too.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="playing-with-your-iphone-locked"><h3><span class="n">9</span>Playing with your iPhone locked</h3><p class="sum">Z/120 keeps playing with the silent switch on and the screen locked.</p><p>The click and the drone play with the silent switch on, and keep going when you lock your iPhone or switch to another app.</p><p>When nothing else is playing, the tempo shows on the Lock Screen, in Control Center and in the Dynamic Island, with the time signature, the click and the drone underneath. <strong>Pause</strong> there stops the click and the drone. <strong>Play</strong> brings back whatever Pause stopped.</p><p>If music or another app is already playing, Z/120 plays along with it, and the Lock Screen stays with that app.</p><p>While the click plays, a Live Activity on the Lock Screen shows the tempo, the time signature and <strong>Stop</strong>. In the Dynamic Island it shows the Z and the tempo. It ends when the click stops.</p><p><strong>Keep the screen on while playing</strong>, in Settings › Screen, is on at first, so your iPhone doesn't lock while you practice. Turn it off to let it lock as usual.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="widgets"><h3><span class="n">10</span>Widgets</h3><p class="sum">Start the click or a drone from your Home Screen.</p><ol><li>Touch and hold your Home Screen, then tap <strong>Edit</strong> › <strong>Add Widget</strong>.</li><li>Search for <strong>Z/120</strong>.</li><li>Pick a widget and tap <strong>Add Widget</strong>.</li></ol><p><strong>Metronome</strong> (small) shows your tempo, with Play and Stop.</p><p><strong>Drone dial</strong> (small) shows the twelve notes round a dial. Tap a note to play its drone. The middle plays or stops the last one.</p><p><strong>Metronome and drone</strong> (medium) puts the two side by side.</p><p>The widgets are drawn in your skin, and with Bruised on they're as worn as the app. Their keys play through Z/120, even when it isn't open.</p><p>A widget can't animate, so nothing in it moves on the beat.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="skins"><h3><span class="n">11</span>Skins</h3><p class="sum">Pick one of eight looks for the whole metronome.</p><figure><img data-shot="t12-z120-06.jpg" alt="Z/120 Pendulum Metronome: Eight looks" loading="lazy"></figure><ol><li>Tap Settings (the sliders icon) and tap the <strong>Screen</strong> tab.</li><li>Under <strong>Skin</strong>, tap a sample to change the look.</li><li>Tap the tick to see it.</li></ol><p>The skins are Cream (the default), Night, Midnight Blue, Kitchen Appliance, Sonar, Round One, Smell the Glove and Moland, an '80s drum machine.</p><p>A skin sets everything: the case, the face, the pendulum, the lamps, the keys, Settings and the widgets.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="bruised"><h3><span class="n">12</span>Bruised</h3><p class="sum">Make it look old and beaten up, or knock it around yourself.</p><figure><img data-shot="t12-z120-07.jpg" alt="Z/120 Pendulum Metronome: Knock it around" loading="lazy"></figure><ol><li>Tap Settings (the sliders icon) and tap the <strong>Screen</strong> tab.</li><li>Under <strong>Wear</strong>, turn on <strong>Bruised</strong>.</li><li>Tap <strong>New bruises</strong> for a different look.</li><li>Or tap <strong>Knock it around yourself</strong>, then tap the screen to knock it, and hold to hit harder.</li><li>Tap the tick in the bar at the top when you're done.</li></ol><p>Bruised works over any skin: cracked glass, a yellowed face, worn paint and keys, grime, and dim, flickering lamps. Each time you turn it on it's different, and it stays that way until you change it.</p><p>When you knock it around, a knock on the face cracks the glass where it lands: a tap chips it, and a long hold stars it, harder the longer you hold. A knock anywhere else dents the case or the key under it. You feel and hear each one.</p><p><strong>Clear</strong>, in the bar at the top, takes away the cracks and dents but keeps the age and wear. Your last 40 knocks are kept.</p><p>Knock it around yourself turns Bruised on. Turn Bruised off to go back to a clean metronome.</p><a class="top" href="#topics">Back to topics</a></section><section class="topic" id="faq"><h3><span class="n">13</span>FAQ</h3><p class="sum">Quick answers to common questions.</p><div class="faqn"><p><strong>How do I make it go faster?</strong> Drag the pendulum down, tap <strong>+</strong>, or tap the counter and type a tempo.</p><p><strong>Why don't I hear the swing?</strong> Swing moves the clicks between the beats. Tap the time key and turn on <strong>8ths</strong> or <strong>16ths</strong> under Subdivision.</p><p><strong>Can I play along with music from another app?</strong> Yes. Start your music first, then press Play in Z/120. It plays along, and the Lock Screen stays with your music app.</p><p><strong>Does it use the microphone?</strong> No. Every click is bundled in the app, and every drone is made on your iPhone.</p><p><strong>Which settings does Z/120 remember?</strong> All of them: the tempo, time signatures and their accents, the click, Ramp, the drone, the skin and Bruised. They stay on your iPhone.</p><p><strong>Does it work on iPad?</strong> Not in version 1.0. Z/120 is for iPhone, in portrait, the iPhone Duo included.</p><p><strong>How do I send feedback?</strong> In Settings, tap the <strong>App</strong> tab and tap <strong>Send feedback</strong>. It opens Mail with a message to hellocleveland@theresonly12notes.com. <strong>Rate Z/120</strong> and <strong>Share Z/120</strong> are on the same tab.</p><p><strong>Where do I get it?</strong> Z/120 is free on the App Store, with no ads, no account and no in-app purchases.</p></div><a class="top" href="#topics">Back to topics</a></section>
+</section>
+</div></div>
+<script>
+(function(){
+  /* image addresses come from the header code (Code Injection › Header) */
+  (window.T12_IMAGES_READY||Promise.resolve(window.T12_IMAGES||{})).then(function(IMG){ function url(n){return IMG[n]||'';}
+  document.querySelectorAll('.t12 [data-shot]').forEach(function(im){im.onerror=function(){var f=im.closest('figure');(f||im).remove();};var u=url(im.getAttribute('data-shot')); if(u) im.src=u; else { var f=im.closest&&im.closest('figure'); (f||im).remove(); }});
+  });
+})();
+</script>

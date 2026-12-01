@@ -12,7 +12,7 @@
   var ROUTES = {
     '/': 'home', '/support': 'support', '/privacy': 'privacy', '/legal': 'legal', '/manual': 'manual',
     '/manual-z1k': 'manual-z1k', '/manual-z12': 'manual-z12', '/manual-zrunner': 'manual-zrunner',
-    '/manual-zpitch': 'manual-zpitch', '/manual-z440': 'manual-z440'
+    '/manual-zpitch': 'manual-zpitch', '/manual-z440': 'manual-z440', '/manual-z120': 'manual-z120'
   };
   // Addresses the apps (or people) use that aren't pages: send them to the real page.
   var REDIRECTS = {
@@ -21,7 +21,8 @@
     '/manual/zrunner': '/manual-zrunner', '/manuals/zrunner': '/manual-zrunner',
     '/manual/zrun': '/manual-zrunner', '/manuals/zrun': '/manual-zrunner',
     '/manual/zpitch': '/manual-zpitch', '/manuals/zpitch': '/manual-zpitch',
-    '/manual/z440': '/manual-z440', '/manuals/z440': '/manual-z440'
+    '/manual/z440': '/manual-z440', '/manuals/z440': '/manual-z440',
+    '/manual/z120': '/manual-z120', '/manuals/z120': '/manual-z120'
   };
 
   var path = (location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
